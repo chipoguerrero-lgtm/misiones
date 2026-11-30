@@ -70,5 +70,23 @@
   "programa": "9 teams · one good practice each",
   "grupos": "",
   "caso": "Research, interview and infographic"
+ },
+ {
+  "id": "fabrica-de-misiones",
+  "url": "fabrica-de-misiones/fabrica/",
+  "titulo": "Fábrica de misiones",
+  "asignatura": "Para docentes",
+  "programa": "Misiones por equipos en tres fases",
+  "grupos": "",
+  "caso": "Arma tu misión con clics, compara tres propuestas y descárgala lista para GitHub"
+ },
+ {
+  "id": "fabrica-ejemplo",
+  "url": "fabrica-de-misiones/",
+  "titulo": "Sitio de ejemplo y Taller del docente",
+  "asignatura": "Para docentes",
+  "programa": "Motor de misiones por equipos",
+  "grupos": "",
+  "caso": "Misión de ejemplo, Taller del docente y guía para instalar el motor"
  }
 ]

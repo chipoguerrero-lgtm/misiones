@@ -6,7 +6,7 @@ Este archivo es el punto de partida para todo lo relacionado con las misiones y 
 
 > Este repositorio es público. Aquí no se escriben PINs, claves del centro de mando ni códigos de grupo. Esos datos van cifrados en la página privada **Mis misiones UPSRJ** (artifact en claude.ai).
 
-Última actualización: 26 de noviembre de 2026.
+Última actualización: 30 de noviembre de 2026.
 
 ---
 
@@ -18,6 +18,7 @@ Este archivo es el punto de partida para todo lo relacionado con las misiones y 
 | **Campus Mission** | Inducción por equipos: 10 edificios, mapa, foto, edificio Lego 3D, mapa mental | [campus-mission](https://github.com/chipoguerrero-lgtm/campus-mission) | [Sitio](https://chipoguerrero-lgtm.github.io/campus-mission/) | [docente.html](https://chipoguerrero-lgtm.github.io/campus-mission/docente.html) |
 | **Sustainability Mission · Good practices** | 9 equipos, una buena práctica de sustentabilidad cada uno; investigación, entrevista y PDF | [sustainability-mission](https://github.com/chipoguerrero-lgtm/sustainability-mission) | [Sitio](https://chipoguerrero-lgtm.github.io/sustainability-mission/) | [docente.html](https://chipoguerrero-lgtm.github.io/sustainability-mission/docente.html) |
 | **El comité de dictamen (sitio original)** | Primera versión, antes de la fábrica (Terapia Física y Robótica, con Tally) | [comite-dictamen-tf](https://github.com/chipoguerrero-lgtm/comite-dictamen-tf) | [Sitio](https://chipoguerrero-lgtm.github.io/comite-dictamen-tf/) | Respuestas en Tally |
+| **Fábrica de misiones por equipos** (para docentes) | Motor de misiones de tres fases (introducción, investigación, presentación) con PDF académico APA 7, cinco paletas y tres estilos; Fábrica para armar misiones con clics y Taller del docente | [misiones](https://github.com/chipoguerrero-lgtm/misiones), carpeta `fabrica-de-misiones/` | [Fábrica](https://chipoguerrero-lgtm.github.io/misiones/fabrica-de-misiones/fabrica/) · [Sitio de ejemplo](https://chipoguerrero-lgtm.github.io/misiones/fabrica-de-misiones/) | [Taller](https://chipoguerrero-lgtm.github.io/misiones/fabrica-de-misiones/taller/) |
 | **Study Sprint** | Cuatro misiones en una semana (Plan, Run, Retrieval, Proof) para Tutoring | Sin repositorio: es una app de Apps Script | URL `/exec` en *Mis misiones UPSRJ* | Hoja de cálculo del script |
 
 ### Misiones dentro de la fábrica
@@ -80,6 +81,7 @@ Los enlaces solo los abre la cuenta de Chipo en claude.ai.
 | [Misión mapa interactivo universidad](https://claude.ai/chat/7e4580f8-91bf-437b-94f8-620315f7cfd6) (hasta 10 nov.) | Campus Mission (del artifact a GitHub + Apps Script), Sustainability Mission, presentación para alumnos y la página *Mis misiones UPSRJ* con bóveda cifrada. |
 | [Misiones de deontología para Cognitive skills](https://claude.ai/chat/f387a73d-027e-480e-8a43-aafa41ec8903) (hasta 24 nov.) | Tres opciones de misión de deontología; «The law everyone would sign» en inglés B2; pasos opcionales y pestaña *Misiones* del centro de mando; plan de clase. |
 | [Cognitive Skills project optimization](https://claude.ai/chat/8244afde-76a5-4e9e-971b-c9501f221074) (17 nov.) | Trabajo sobre el sitio original del comité de dictamen (versión Robótica) y la regla de los tres logos. |
+| [Proyecto de misiones y chats](https://claude.ai/chat/45a45569-51ad-4faf-89c5-c042ddaa383b) (26–30 nov.) | Registro central; motor genérico para otros docentes (cualquier IA, prompt diseñador, Taller); versión por equipos con el modelo de Sustainability Mission, PDF académico APA 7 y cinco paletas; Fábrica de misiones con banco de preguntas, tres propuestas (Guiada, Equilibrada, Autónoma), tres estilos y descarga en .zip; video explicativo. |
 | [Video recap de ABP](https://claude.ai/chat/6c763920-c811-49b7-abdf-91edbf364397) (31 oct.) | Reel de Instagram sobre Study Sprint. |
 
 ---
@@ -91,6 +93,8 @@ Los enlaces solo los abre la cuenta de Chipo en claude.ai.
 - [ ] **comite-dictamen-tf:** la fábrica ya tiene `comite-tf/` y `comite-irc/`. Decidir si el sitio original se archiva o se conserva (aún usa Tally).
 - [ ] **Ruta de misiones:** archivar su implementación si ya no se usa, para que nadie entre a la versión vieja de Study Sprint.
 - [ ] **Audios** de los tres comités y de Las 100 000 dosis: falta grabarlos (solo The confidence trap los tiene).
+- [ ] **Fábrica de misiones · entregas:** el `config.js` de `fabrica-de-misiones/` no tiene `API_URL`, así que sus misiones funcionan en modo de prueba (no envían a ninguna hoja). Conectar un Apps Script propio si se usará con grupos reales.
+- [ ] **Fábrica de misiones · licencia:** decidir con qué licencia se comparte el motor con colegas de otras instituciones.
 - [ ] **Examen con IA** de «The law everyone would sign»: está desactivado; encenderlo desde el centro de mando cuando toque.
 
 ---
@@ -99,4 +103,5 @@ Los enlaces solo los abre la cuenta de Chipo en claude.ai.
 
 - **Misión nueva de 45 min:** copiar `plantilla/` y seguir [`plantilla/COMO-AGREGAR.md`](plantilla/COMO-AGREGAR.md), o pedirle a Claude «crea la misión X a partir de este documento». Agregarla a `catalogo.json` y a las tablas de este archivo.
 - **Actividad por equipos de una semana** (tipo Campus o Sustainability): partir de `sustainability-mission`, que es la versión más completa. Crear un repositorio nuevo y su propio proyecto de Apps Script, y agregarla a `catalogo.json` con `"url"` para que aparezca en la portada.
+- **Misión por equipos de tres fases (otros docentes o propias):** usar la [Fábrica de misiones](https://chipoguerrero-lgtm.github.io/misiones/fabrica-de-misiones/fabrica/), que entrega un .zip con el sitio completo, o el Taller del docente para pegar un `mision.json` hecho con IA. Si se agregan archivos al motor, actualizar `fabrica-de-misiones/fabrica/archivos.json`.
 - **Al terminar cualquier cambio:** actualizar este archivo (mapa, conversación y pendientes) y la tarjeta en *Mis misiones UPSRJ*.
