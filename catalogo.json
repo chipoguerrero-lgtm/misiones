@@ -88,5 +88,14 @@
   "programa": "Motor de misiones por equipos",
   "grupos": "",
   "caso": "Misión de ejemplo, Taller del docente y guía para instalar el motor"
+ },
+ {
+  "id": "ejemplo-zdp",
+  "url": "ejemplo-zdp/mision-zdp-ayudar-a-aprender/",
+  "titulo": "Ejemplo: Misión ZDP · Ayudar a aprender",
+  "asignatura": "Para docentes",
+  "programa": "Pedagogía · Universidad Freire (ficticia) · hecha con la Fábrica",
+  "grupos": "",
+  "caso": "Zona de desarrollo próximo: tres equipos, tres situaciones educativas"
  }
 ]

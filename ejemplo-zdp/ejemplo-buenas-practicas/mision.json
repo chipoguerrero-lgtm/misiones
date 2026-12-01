@@ -1,0 +1,342 @@
+{
+ "id": "buenas-practicas",
+ "titulo": "Sustainability Mission · Buenas prácticas",
+ "asignatura": "Sustentabilidad",
+ "programa": "Tutoring for Immersion",
+ "descripcion": "Nueve equipos, una buena práctica del campus cada uno: llegar, investigar y presentar.",
+ "formato": "Misión por equipos · ejemplo",
+ "idioma": "es",
+ "grupos": [
+  "GRUPO 2",
+  "GRUPO 07",
+  "GRUPO 09",
+  "GRUPO 10"
+ ],
+ "equipo": {
+  "min": 2,
+  "max": 5
+ },
+ "lead": "Cada equipo investiga una <b>buena práctica de sustentabilidad del campus</b>: la encuentra, la observa, revisa qué dice la investigación académica sobre el problema que atiende, entrevista a quien la cuida y presenta sus hallazgos.",
+ "leadSimple": "Tu equipo tiene un lugar del campus que cuida el ambiente. 1. Lo encuentran. 2. Investigan. 3. Presentan lo que aprendieron.",
+ "temas": [
+  {
+   "id": "vivero",
+   "nombre": "Vivero de especies nativas",
+   "pista": "Está al oriente, junto a la cabaña de Sustentabilidad, en el camino hacia la cafetería.",
+   "problema": "Pérdida de vegetación nativa y de biodiversidad en una región semiárida.",
+   "buscar": "vivero de plantas nativas, restauración ecológica, semiárido, México"
+  },
+  {
+   "id": "rotonda",
+   "nombre": "Rotonda emblemática",
+   "pista": "Es la glorieta de la entrada principal, junto a la carretera.",
+   "problema": "Áreas verdes con plantas exóticas que gastan mucha agua y ayudan poco a la fauna local.",
+   "buscar": "xerojardinería, paisajismo con plantas nativas, áreas verdes urbanas"
+  },
+  {
+   "id": "jardines",
+   "nombre": "Jardines polinizadores",
+   "pista": "Están al noreste del Edificio 1, antes de las naves de techo blanco.",
+   "problema": "Disminución de abejas, mariposas y otros polinizadores.",
+   "buscar": "jardín para polinizadores, declive de polinizadores, mariposa monarca"
+  },
+  {
+   "id": "planta",
+   "nombre": "Planta tratadora de aguas residuales",
+   "pista": "Está al sureste del Learning Center, junto a la cerca del oriente.",
+   "problema": "Aguas residuales que contaminan suelo y agua, y agua que se desperdicia en vez de reutilizarse.",
+   "buscar": "tratamiento de aguas residuales, reúso de agua, campus universitario"
+  },
+  {
+   "id": "lombricomposta",
+   "nombre": "Cama de lombricomposta",
+   "pista": "Está en la orilla oriente del campus, después de la cabaña de Sustentabilidad.",
+   "problema": "Residuos orgánicos que terminan en rellenos sanitarios y suelos que pierden fertilidad.",
+   "buscar": "lombricomposta, manejo de residuos orgánicos, fertilidad del suelo"
+  },
+  {
+   "id": "bebederos",
+   "nombre": "Bebederos para la fauna periurbana",
+   "pista": "Están en la orilla poniente del campus, entre los árboles junto al estacionamiento de abajo.",
+   "problema": "Fauna cercana a las ciudades que se queda sin agua por la sequía y el crecimiento urbano.",
+   "buscar": "bebederos para fauna, fauna periurbana, sequía, ecología urbana"
+  },
+  {
+   "id": "huerto",
+   "nombre": "Huerto universitario",
+   "pista": "Está junto al Edificio 1, del lado derecho, frente al humedal artificial.",
+   "problema": "Dependencia de alimentos que vienen de lejos y poco contacto con cómo se cultivan.",
+   "buscar": "huerto universitario, agricultura urbana, seguridad alimentaria"
+  },
+  {
+   "id": "humedal",
+   "nombre": "Humedal artificial",
+   "pista": "Está al sureste del Edificio 1, al inicio del camino hacia el Learning Center, frente al huerto.",
+   "problema": "Agua contaminada que necesita un tratamiento natural y con poca energía.",
+   "buscar": "humedal artificial, tratamiento natural de aguas, fitorremediación"
+  },
+  {
+   "id": "captura",
+   "nombre": "Captura de agua de lluvia",
+   "pista": "Está en la nave grande de techo blanco del norte, junto al estacionamiento de tierra.",
+   "problema": "Escasez de agua en Querétaro y sobreexplotación de los acuíferos.",
+   "buscar": "captación de agua de lluvia, escasez de agua, acuífero, Querétaro"
+  }
+ ],
+ "documento": {
+  "titulo": "{tema}: una buena práctica de sustentabilidad en la UPSRJ"
+ },
+ "fases": {
+  "introduccion": {
+   "titulo": "Encuentren su buena práctica",
+   "nav": "Introducción",
+   "tiempo": "Sesión 1 · 45 min",
+   "intro": "Lleguen al lugar con la pista, tomen la foto del equipo y registren lo que observan. Todavía no expliquen: describan.",
+   "introSimple": "Vayan al lugar. Tomen una foto. Escriban lo que ven.",
+   "objetivo": "<b>Propósito de esta fase:</b> distinguir lo que se observa de lo que se supone antes de investigar.",
+   "objetivoSimple": "<b>Meta:</b> separar lo que ven de lo que creen.",
+   "foto": {
+    "requerida": true,
+    "tituloFigura": "Evidencia de campo: {tema}"
+   },
+   "campos": [
+    {
+     "tipo": "textarea",
+     "k": "obs",
+     "titulo": "Observación del sitio",
+     "label": "¿Qué observaron en el lugar?",
+     "labelSimple": "¿Qué vieron?",
+     "hint": "Solo lo que una cámara podría registrar: materiales, plantas, agua, personas, estado del lugar."
+    },
+    {
+     "tipo": "textarea",
+     "k": "supuesto",
+     "titulo": "Primera hipótesis",
+     "label": "¿Para qué creen que sirve y qué problema atiende?",
+     "labelSimple": "¿Para qué sirve? ¿Qué problema ayuda a resolver?",
+     "hint": "Es una suposición; en la fase 2 la contrastarán con la investigación."
+    },
+    {
+     "tipo": "lista",
+     "k": "preguntas",
+     "n": 3,
+     "min": 2,
+     "titulo": "Preguntas de investigación",
+     "label": "Tres preguntas que quieren responder",
+     "item": "Pregunta",
+     "labelSimple": "Tres preguntas que quieren contestar"
+    },
+    {
+     "tipo": "text",
+     "k": "vid1",
+     "label": "Enlace a un video del equipo (opcional; puede ser en Lengua de Señas Mexicana)",
+     "placeholder": "https://drive.google.com/…",
+     "pdf": false
+    }
+   ],
+   "requeridos": [
+    "_foto",
+    "obs",
+    "supuesto",
+    "preguntas"
+   ]
+  },
+  "investigacion": {
+   "titulo": "Investiguen el problema",
+   "nav": "Investigación",
+   "tiempo": "Sesiones 2 y 3",
+   "intro": "Busquen tres artículos académicos sobre el problema que atiende su buena práctica, respondan las preguntas guía, redacten la introducción y entrevisten al Departamento de Sustentabilidad.",
+   "introSimple": "Busquen 3 artículos. Contesten las preguntas. Escriban la introducción. Hagan la entrevista.",
+   "articulos": {
+    "n": 3,
+    "min": 3,
+    "intro": "Usen Google Académico, SciELO, Redalyc o la biblioteca. Prefieran artículos con DOI de los últimos diez años."
+   },
+   "pdfTitulo": "Planteamiento del problema",
+   "campos": [
+    {
+     "tipo": "textarea",
+     "k": "ctx1",
+     "titulo": "El problema",
+     "label": "¿Qué problema ambiental quiere resolver esta buena práctica?",
+     "labelSimple": "¿Qué problema del ambiente quiere resolver?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "ctx2",
+     "titulo": "Relevancia en Querétaro y en la UPSRJ",
+     "label": "¿Por qué este problema es importante en Querétaro y en la UPSRJ? Den datos o ejemplos.",
+     "labelSimple": "¿Por qué importa en Querétaro y en la universidad?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "ctx3",
+     "titulo": "Causas y afectados",
+     "label": "¿Qué causa el problema? ¿A quién o a qué afecta?",
+     "labelSimple": "¿Qué lo causa? ¿A quién afecta?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "ctx4",
+     "titulo": "Contraste con la primera hipótesis",
+     "label": "¿Qué se confirmó y qué cambió respecto de lo que suponían en la fase 1?",
+     "labelSimple": "¿Qué cambió de lo que pensaban al inicio?"
+    }
+   ],
+   "introduccion": {
+    "min": 150,
+    "max": 400,
+    "label": "Introducción y contextualización",
+    "hint": "Presenten la buena práctica, el problema que atiende y por qué importa. Citen al menos dos de sus artículos con el formato Autor (año)."
+   },
+   "entrevista": {
+    "titulo": "Entrevista al Departamento de Sustentabilidad",
+    "intro": "Lleven las preguntas guía y cuatro preguntas propias. Pidan permiso para tomar notas.",
+    "introSimple": "Hagan 4 preguntas guía y 4 suyas.",
+    "guia": [
+     "¿Cómo empezó esta buena práctica en la UPSRJ y quién es responsable?",
+     "¿Qué problema resuelve en el campus y qué resultados han visto?",
+     "¿Qué necesita para funcionar (personas, agua, dinero, materiales) y cuáles son sus retos?",
+     "¿Cómo pueden participar los alumnos o ayudar a que crezca?"
+    ],
+    "propias": 4,
+    "propiasMin": 4
+   },
+   "ia": {
+    "titulo": "Revisión con un asistente de IA (opcional)",
+    "intro": "Cuando tengan su investigación, pídanle a un asistente de IA que la revise como un <b>árbitro académico</b>. No escribe por ustedes: pregunta, señala huecos y les pide verificar.",
+    "introSimple": "Una IA revisa su trabajo y les hace preguntas. No escribe por ustedes.",
+    "voces": [
+     {
+      "nombre": "Árbitro de fuentes",
+      "texto": "Pregunta si verificaron cada DOI y si el artículo dice lo que ustedes afirman."
+     },
+     {
+      "nombre": "Árbitro de argumento",
+      "texto": "Señala afirmaciones sin evidencia y saltos entre el problema y la buena práctica."
+     }
+    ],
+    "prompt": [
+     "Vas a actuar como un ÁRBITRO ACADÉMICO que revisa la investigación de un equipo de estudiantes universitarios. El trabajo es sobre {tema}, una buena práctica de sustentabilidad de su campus, y el problema que atiende: {problema}.",
+     "",
+     "FORMATO: escribe en texto claro y en párrafos cortos, sin audio. Si escribimos con errores, entiéndenos y no corrijas la redacción.",
+     "",
+     "RONDAS: máximo 5. Haz una sola pregunta por ronda y espera nuestra respuesta.",
+     "- Ronda 1: pregúntanos cómo verificamos que cada artículo existe y que su DOI es correcto.",
+     "- Ronda 2: elige una afirmación de nuestra introducción y pregúntanos qué artículo la sostiene.",
+     "- Ronda 3: revisa nuestras referencias APA 7 y dinos qué elemento falta en una, sin escribirla por nosotros.",
+     "- Rondas 4 y 5: señala un hueco entre el problema general y lo que ocurre en nuestro campus, y pregúntanos cómo lo cubriría la entrevista.",
+     "",
+     "PROHIBIDO: redactar párrafos por nosotros; inventar artículos, autores, DOI o datos; decir que una fuente existe si no puedes comprobarlo.",
+     "",
+     "CIERRE: tres líneas con lo más sólido de nuestra investigación, lo más débil y una sola pregunta para que reflexionemos.",
+     "",
+     "{investigacion}"
+    ]
+   },
+   "requeridos": [
+    "articulos",
+    "ctx1",
+    "ctx2",
+    "ctx3",
+    "ctx4",
+    "intro_texto",
+    "entrevista"
+   ]
+  },
+  "presentacion": {
+   "titulo": "Presenten sus hallazgos",
+   "nav": "Presentación",
+   "tiempo": "Sesión 4",
+   "intro": "Cierren la investigación, elijan su producto final y descarguen su documento académico en PDF con formato APA: el producto va incluido como apéndice.",
+   "introSimple": "Escriban sus conclusiones. Elijan su producto. Descarguen el PDF.",
+   "pdfTitulo": "Hallazgos, propuesta y conclusiones",
+   "campos": [
+    {
+     "tipo": "lista",
+     "k": "mensajes",
+     "n": 3,
+     "titulo": "Hallazgos principales",
+     "label": "Tres hallazgos que su infografía debe comunicar",
+     "labelSimple": "Tres ideas para la infografía",
+     "item": "Hallazgo"
+    },
+    {
+     "tipo": "textarea",
+     "k": "propuesta",
+     "titulo": "Propuesta",
+     "label": "Propuesta: ¿qué recomiendan para mejorar o difundir esta buena práctica?",
+     "labelSimple": "¿Qué proponen para mejorarla?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "conclusiones",
+     "titulo": "Conclusiones",
+     "label": "Conclusiones: respondan sus preguntas de investigación de la fase 1",
+     "labelSimple": "Contesten sus 3 preguntas del inicio."
+    },
+    {
+     "tipo": "textarea",
+     "k": "reflexion",
+     "titulo": "Reflexión del equipo",
+     "label": "¿Qué aprendieron y cómo lo aprendieron? ¿Qué harían distinto?",
+     "labelSimple": "¿Qué aprendieron? ¿Qué harían diferente?"
+    },
+    {
+     "tipo": "text",
+     "k": "producto",
+     "label": "Enlace a su producto en línea (obligatorio si eligen video; opcional en los demás)",
+     "placeholder": "https://…",
+     "pdf": false
+    },
+    {
+     "tipo": "text",
+     "k": "vid3",
+     "label": "Enlace a un video de presentación (opcional; puede ser en Lengua de Señas Mexicana)",
+     "placeholder": "https://…",
+     "pdf": false
+    }
+   ],
+   "requeridos": [
+    "mensajes",
+    "propuesta",
+    "conclusiones",
+    "reflexion",
+    "producto_final"
+   ],
+   "productos": [
+    "infografía",
+    "cartel",
+    "presentación",
+    "video",
+    "reporte técnico"
+   ]
+  }
+ },
+ "rubrica": {
+  "titulo": "Cómo se evalúa · 4 dimensiones",
+  "encabezados": [
+   "Dimensión",
+   "Nivel avanzado"
+  ],
+  "filas": [
+   [
+    "Observación e hipótesis",
+    "Distinguen lo observado de lo supuesto y formulan preguntas que la investigación puede responder."
+   ],
+   [
+    "Fuentes y APA 7",
+    "Tres artículos verificables, citados en el texto con Autor (año) y referenciados sin errores de formato."
+   ],
+   [
+    "Contextualización",
+    "Relacionan el problema general con datos de Querétaro y de la UPSRJ, e integran la entrevista."
+   ],
+   [
+    "Propuesta y reflexión",
+    "Proponen una acción viable sustentada en los hallazgos y explican qué aprendieron y cómo."
+   ]
+  ],
+  "nota": "La conversión a calificación corresponde al programa institucional."
+ }
+}

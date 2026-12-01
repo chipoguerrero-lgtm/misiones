@@ -5,7 +5,8 @@
   'use strict';
   var TIPOS = ['text', 'textarea', 'radio', 'select', 'columnas', 'palabras', 'lista'];
   var FASES = [['introduccion', 'Fase 1 · introducción'], ['investigacion', 'Fase 2 · investigación'], ['presentacion', 'Fase 3 · presentación']];
-  var ESPECIALES = ['_equipo', '_foto', 'articulos', 'entrevista', 'intro_texto'];
+  var ESPECIALES = ['_equipo', '_foto', 'articulos', 'entrevista', 'intro_texto', 'producto_final'];
+  var PRODUCTOS = ['infografía', 'cartel', 'presentación', 'video', 'reporte técnico'];
   var PALETAS = ['upsrj', 'montana', 'oceano', 'terracota', 'ciruela'];
 
   function validarMision(texto) {
@@ -53,7 +54,7 @@
       if (c.tipo === 'columnas') { (c.campos || []).forEach(function (x) { campo(x, d); }); return; }
       if (!c.k) { E.push(d + ': un campo «' + c.tipo + '» no tiene clave «k».'); return; }
       if (!/^[a-z0-9_]+$/.test(c.k)) E.push(d + ': la clave «' + c.k + '» solo puede tener minúsculas sin acento, números y guion bajo.');
-      if (c.k.charAt(0) === '_' || /^(art\d|ent_|ia_|intro_texto$)/.test(c.k)) E.push(d + ': la clave «' + c.k + '» está reservada por el motor; usa otra.');
+      if (c.k.charAt(0) === '_' || /^(art\d|ent_|ia_|intro_texto$|producto_tipo$)/.test(c.k)) E.push(d + ': la clave «' + c.k + '» está reservada por el motor; usa otra.');
       if (!c.label) E.push(d + ': el campo «' + c.k + '» no tiene «label».');
       if ((c.tipo === 'radio' || c.tipo === 'select') && !(c.opciones || []).length) E.push(d + ': el campo «' + c.k + '» necesita «opciones».');
       if (c.tipo === 'palabras' && !(c.max >= c.min)) E.push(d + ': el campo «' + c.k + '» necesita «min» y «max».');
@@ -85,6 +86,8 @@
       if (pr && !/prohibid|forbidden|do not|nunca/i.test(pr)) A.push('Fase 2: el «prompt» de la IA no tiene prohibiciones (no redactar por el equipo, no inventar fuentes).');
     }
     if (!(f3.campos || []).length) A.push('Fase 3: no tiene campos; el documento no tendrá conclusiones.');
+    if (f3.productos) { if (!Array.isArray(f3.productos) || !f3.productos.length) E.push('Fase 3: «productos» debe ser una lista, por ejemplo ["infografía", "cartel"].'); else f3.productos.forEach(function (x) { if (PRODUCTOS.indexOf(x) < 0) E.push('Fase 3: producto desconocido «' + x + '». Usa: ' + PRODUCTOS.join(', ') + '.'); }); }
+    else A.push('Fase 3: no tiene «productos»; los equipos no elegirán producto final y el PDF no tendrá apéndice.');
     if (!m.rubrica) A.push('Falta «rubrica».');
 
     Object.keys(dup).forEach(function (k) { E.push('La clave «' + k + '» se repite; cada campo necesita una clave única.'); });
@@ -94,6 +97,7 @@
           if (ESPECIALES.indexOf(k) > -1) {
             if (k === 'articulos' && !(f2.articulos || {}).n) E.push(fa[1] + ': «requeridos» pide "articulos", pero la fase 2 no los tiene.');
             if (k === 'entrevista' && !f2.entrevista) E.push(fa[1] + ': «requeridos» pide "entrevista", pero la fase 2 no la tiene.');
+            if (k === 'producto_final' && !f3.productos) E.push(fa[1] + ': «requeridos» pide "producto_final", pero la fase 3 no tiene «productos».');
             if (k === 'intro_texto' && !f2.introduccion) E.push(fa[1] + ': «requeridos» pide "intro_texto", pero la fase 2 no tiene «introduccion».');
             return;
           }

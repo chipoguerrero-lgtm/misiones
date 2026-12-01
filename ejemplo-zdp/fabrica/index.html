@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de misiones</title>
+<link rel="stylesheet" href="../motor/mision.css">
+<link rel="stylesheet" href="fabrica.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="a11y" role="group" aria-label="Opciones de accesibilidad">
+    <button type="button" data-a="bv" aria-pressed="false">Baja visión: letra grande y alto contraste</button>
+    <a href="../" style="align-self:center;font-weight:700">← Portada del sitio</a>
+  </div>
+  <div class="eyebrow">Para docentes · sin programar</div>
+  <h1>Fábrica de misiones</h1>
+  <p class="lead">Arma una misión por equipos de tres fases —introducción, investigación y presentación— con clics. Escribe tu objetivo y tus temas, elige las preguntas, compara tres propuestas y descarga tu página lista para subir a GitHub.</p>
+  <ol class="pasos-fab" id="pasosFab" aria-label="Pasos de la fábrica"></ol>
+</header>
+
+<main id="fab">
+<!-- 1 · DATOS Y OBJETIVO -->
+<section class="step" data-paso="1">
+  <div class="stephead"><span class="stepnum">1</span><h2>Tu clase y tu objetivo</h2></div>
+  <div class="cols">
+    <div><label class="q" for="d-titulo">Título de la misión</label><input type="text" id="d-titulo" data-d="titulo" placeholder="Ej.: Misión Agua UPSRJ"></div>
+    <div><label class="q" for="d-asunto">Tema general<span class="hint">Lo que comparten todos los equipos. Ej.: «el uso del agua en el campus».</span></label><input type="text" id="d-asunto" data-d="asunto"></div>
+  </div>
+  <div class="cols">
+    <div><label class="q" for="d-asignatura">Asignatura</label><input type="text" id="d-asignatura" data-d="asignatura"></div>
+    <div><label class="q" for="d-programa">Programa educativo</label><input type="text" id="d-programa" data-d="programa"></div>
+  </div>
+  <div class="cols">
+    <div><label class="q" for="d-campo">Profesión del grupo<span class="hint">Se usa en las preguntas. Ej.: «la ingeniería en robótica».</span></label><input type="text" id="d-campo" data-d="campo"></div>
+    <div><label class="q" for="d-lugar">Contexto local<span class="hint">Ej.: «Querétaro y la UPSRJ».</span></label><input type="text" id="d-lugar" data-d="lugar"></div>
+  </div>
+  <div class="cols">
+    <div><label class="q" for="d-docente">Tu nombre (como aparecerá)</label><input type="text" id="d-docente" data-d="docente"></div>
+    <div><label class="q" for="d-institucion">Institución</label><input type="text" id="d-institucion" data-d="institucion"><label class="check-logos"><input type="checkbox" id="d-logos"> Incluir los logotipos de la UPSRJ e IEHL</label></div>
+  </div>
+  <div class="cols">
+    <div><label class="q" for="d-grupos">Grupos<span class="hint">Sepáralos con comas.</span></label><input type="text" id="d-grupos" data-d="grupos" placeholder="GRUPO 2, GRUPO 07"></div>
+    <div class="cols">
+      <div><label class="q" for="d-emin">Integrantes mín.</label><input id="d-emin" data-d="emin" type="number" min="1" max="10"></div>
+      <div><label class="q" for="d-emax">Integrantes máx.</label><input id="d-emax" data-d="emax" type="number" min="1" max="10"></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div><label class="q" for="d-idioma">Idioma de la misión</label><select id="d-idioma" data-d="idioma"><option value="es">Español</option><option value="en">Inglés (con apoyo en español simplificado)</option></select></div>
+    <div><span class="q">Productos que pueden elegir los equipos<span class="hint">Cada equipo elige uno; se entrega dentro de su PDF con formato APA.</span></span><div class="productos" id="productos"></div></div>
+  </div>
+  <label class="q" for="d-objetivo">Objetivo de aprendizaje<span class="hint">Qué será capaz de hacer el equipo al terminar. Usa verbos observables.</span></label>
+  <textarea id="d-objetivo" data-d="objetivo" placeholder="Ej.: Contrastar una práctica de sustentabilidad del campus con la evidencia académica y proponer una mejora viable."></textarea>
+  <p class="status" id="verbos" aria-live="polite"></p>
+  <label class="q" for="d-contenido">Contenido técnico de tu clase (opcional)<span class="hint">Sube tu presentación, tus apuntes o tu antología, o pega el texto. La fábrica detecta los conceptos clave y propone preguntas con ellos en el paso 3; la IA también los usa cuando le pides sugerencias.</span></label>
+  <div class="subir">
+    <label class="btn teal" for="d-archivo" tabindex="0" role="button">📎 Subir archivo de mi clase</label>
+    <input type="file" id="d-archivo" accept=".pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple class="sr">
+    <span class="fict">PDF, PowerPoint (.pptx) o Word (.docx). El archivo se lee en tu computadora; no se sube a ningún servidor.</span>
+  </div>
+  <p class="status" id="archivoSt" aria-live="polite"></p>
+  <div id="archivosLista"></div>
+  <textarea id="d-contenido" data-d="contenido" style="min-height:120px" placeholder="O pega aquí el texto de tus apuntes."></textarea>
+</section>
+
+<!-- 2 · TEMAS -->
+<section class="step" data-paso="2" hidden>
+  <div class="stephead"><span class="stepnum">2</span><h2>Los temas de los equipos</h2></div>
+  <p>Un tema por equipo: un lugar del campus, un caso, un proceso, una empresa, un problema. La <b>pista</b> dice dónde empezar; el <b>problema</b> es el punto de partida de la investigación; las <b>palabras de búsqueda</b> abren Google Académico y SciELO.</p>
+  <div id="temas"></div>
+  <div class="row"><button class="btn alt" type="button" id="addTema">+ Agregar tema</button></div>
+  <details class="ia-box"><summary>✨ ¿Sin ideas? Pide temas a cualquier IA</summary><div data-ia="temas"></div></details>
+</section>
+
+<!-- 3 · FASES Y PREGUNTAS -->
+<section class="step" data-paso="3" hidden>
+  <div class="stephead"><span class="stepnum">3</span><h2>Fases y preguntas</h2></div>
+  <p>Marca las preguntas que quieres en cada fase. Las marcadas de inicio son las recomendadas. Puedes editar cualquier texto en «Editar» y agregar preguntas tuyas al final de cada fase.</p>
+  <details class="ia-box"><summary>✨ Afinar las preguntas con IA según tu contenido</summary><div data-ia="preguntas"></div></details>
+  <div class="fase-tabs" role="tablist" id="faseTabs"></div>
+  <div id="fasePanel"></div>
+</section>
+
+<!-- 4 · APARIENCIA -->
+<section class="step" data-paso="4" hidden>
+  <div class="stephead"><span class="stepnum">4</span><h2>Colores y estilo</h2></div>
+  <p>Elige la paleta y el estilo que más te gusten. En el paso 5 verás tres propuestas y podrás cambiarlos en cada una.</p>
+  <h3>Paleta</h3>
+  <div class="paletas" id="paletas" role="radiogroup" aria-label="Paletas"></div>
+  <h3>Estilo de página</h3>
+  <div class="estilos" id="estilos" role="radiogroup" aria-label="Estilos"></div>
+</section>
+
+<!-- 5 · TRES PROPUESTAS -->
+<section class="step" data-paso="5" hidden>
+  <div class="stephead"><span class="stepnum">5</span><h2>Elige entre tres propuestas</h2></div>
+  <p>Las tres usan tus temas y tus preguntas. Cambian el <b>enfoque pedagógico</b> (cuánto apoyo reciben los equipos) y el <b>diseño</b>. Puedes cambiar la paleta y el estilo de cada una antes de elegir. Pruébalas como si fueras estudiante.</p>
+  <div id="revision" aria-live="polite"></div>
+  <div class="opciones" id="opciones"></div>
+  <div id="final" hidden>
+    <h3>Tu misión está lista</h3>
+    <p id="finalTxt"></p>
+    <div class="row">
+      <button class="btn teal" type="button" id="zipSitio">⬇ Descargar mi sitio completo (.zip)</button>
+      <button class="btn alt" type="button" id="zipMision">⬇ Solo la misión, para un sitio que ya tengo</button>
+    </div>
+    <p class="status" id="zipSt" aria-live="polite"></p>
+    <details><summary>Cómo subirlo a GitHub (15 minutos, la primera vez)</summary>
+      <ol class="pasos-gh">
+        <li>Descomprime el .zip.</li>
+        <li>En github.com pulsa <b>+ → New repository</b>, ponle un nombre corto (por ejemplo, <code>misiones</code>), déjalo <b>Public</b> y pulsa <b>Create repository</b>.</li>
+        <li>Pulsa <b>uploading an existing file</b> y arrastra <b>todo el contenido</b> de la carpeta descomprimida (no la carpeta). Pulsa <b>Commit changes</b>.</li>
+        <li>Ve a <b>Settings → Pages → Branch: main / (root) → Save</b>. En uno o dos minutos tu misión estará en <code id="urlFinal">https://TU-USUARIO.github.io/misiones/</code></li>
+        <li>Si ya tienes un sitio, usa <b>Solo la misión</b>: sube su carpeta y agrega la entrada que trae a tu <code>catalogo.json</code>.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<div class="nav-fab">
+  <button class="btn alt" type="button" id="atras">← Anterior</button>
+  <span class="fict" id="guardado">Tu avance se guarda en este navegador.</span>
+  <button class="btn teal" type="button" id="adelante">Siguiente →</button>
+</div>
+<div class="row proyecto">
+  <button class="btn alt" type="button" id="guardarProy">💾 Guardar proyecto</button>
+  <label class="btn alt" style="cursor:pointer">📂 Abrir proyecto<input type="file" accept=".json" id="abrirProy" hidden></label>
+  <button class="btn alt" type="button" id="ejemploProy">Cargar ejemplo</button>
+  <button class="btn alt" type="button" id="nuevoProy">Empezar de nuevo</button>
+</div>
+</main>
+</div>
+<footer class="wrap"><p class="credito">Fábrica de misiones · Designed and built by Chipo (Lic. Cristóbal Guerrero Hernández, UPSRJ)</p></footer>
+
+<script src="../config.js"></script>
+<script src="banco.js"></script>
+<script src="../taller/validar.js"></script>
+<script src="../motor/vendor/jszip.min.js"></script>
+<script src="archivos-clase.js"></script>
+<script src="fabrica.js"></script>
+</body>
+</html>

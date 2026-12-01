@@ -1,0 +1,324 @@
+{
+ "id": "mision-zdp-ayudar-a-aprender",
+ "titulo": "Misión ZDP · Ayudar a aprender",
+ "asignatura": "Psicología del Aprendizaje",
+ "programa": "Licenciatura en Pedagogía · 4.º cuatrimestre",
+ "descripcion": "La zona de desarrollo próximo en la práctica educativa: 3 equipos, tres fases.",
+ "formato": "Misión por equipos · equilibrada",
+ "idioma": "es",
+ "docente": "Mtra. Lucía Arenas Ortega",
+ "grupos": [
+  "PED 4A"
+ ],
+ "equipo": {
+  "min": 3,
+  "max": 3
+ },
+ "lead": "<b>Objetivo:</b> Analizar cómo se ajusta la ayuda a la zona de desarrollo próximo en una situación educativa real y proponer una estrategia de andamiaje. Cada equipo trabaja un tema distinto en tres fases: lo conoce y lo observa, investiga el problema que atiende y presenta sus hallazgos en un documento académico con formato APA que incluye el producto que elijan: infografía, cartel, presentación, video o reporte técnico.",
+ "leadSimple": "Su equipo tiene un tema. 1. Lo conocen y lo observan. 2. Lo investigan. 3. Presentan lo que aprendieron.",
+ "temas": [
+  {
+   "id": "andamiaje-en-la-lectoescritura-inicial",
+   "nombre": "Andamiaje en la lectoescritura inicial",
+   "pista": "Escuela primaria de prácticas, grupo de 1.º: observen una sesión de lectura",
+   "problema": "La ayuda del docente es igual para todo el grupo y algunos niños se quedan atrás",
+   "buscar": "andamiaje, zona de desarrollo próximo, lectoescritura inicial"
+  },
+  {
+   "id": "tutoria-entre-pares-en-matematicas",
+   "nombre": "Tutoría entre pares en matemáticas",
+   "pista": "Club de tareas de la secundaria vinculada: observen una sesión de tutoría",
+   "problema": "Estudiantes con rezago que no piden ayuda y tutores que solo dan la respuesta",
+   "buscar": "tutoría entre pares, aprendizaje cooperativo, matemáticas, zona de desarrollo próximo"
+  },
+  {
+   "id": "tutores-de-ia-y-la-zona-de-desarrollo-pr",
+   "nombre": "Tutores de IA y la zona de desarrollo próximo",
+   "pista": "Laboratorio de cómputo de la Universidad Freire: prueben un tutor de IA con una tarea del cuatrimestre",
+   "problema": "Herramientas de IA que dan la respuesta en lugar de ajustar la ayuda al nivel del estudiante",
+   "buscar": "tutores inteligentes, andamiaje, inteligencia artificial en educación"
+  }
+ ],
+ "documento": {
+  "titulo": "{tema}: la zona de desarrollo próximo en la práctica educativa"
+ },
+ "fases": {
+  "introduccion": {
+   "titulo": "Conozcan su tema",
+   "nav": "Introducción",
+   "intro": "Lleguen a su tema, registren lo que observan y formulen sus preguntas. Todavía no expliquen: describan.",
+   "introSimple": "Vayan a su tema. Escriban lo que ven. Escriban sus preguntas.",
+   "objetivo": "<b>Propósito de esta fase:</b> distinguir lo que se observa de lo que se supone antes de investigar.",
+   "objetivoSimple": "<b>Meta:</b> separar lo que ven de lo que creen.",
+   "campos": [
+    {
+     "tipo": "textarea",
+     "k": "q_ci_nivel_de_desarrollo_real",
+     "titulo": "Nivel de desarrollo real en lo observado",
+     "label": "¿Qué observaron en su tema que se relacione con «Nivel de desarrollo real»?",
+     "labelSimple": "¿Qué vieron que tenga que ver con «Nivel de desarrollo real»?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_i_obs",
+     "titulo": "Observación",
+     "label": "¿Qué observaron? Describan solo lo que una cámara podría registrar.",
+     "labelSimple": "¿Qué vieron? Solo lo que se puede ver.",
+     "hint": "Materiales, personas, estado, tamaño, ruidos, olores. Sin explicar todavía."
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_i_hip",
+     "titulo": "Primera hipótesis",
+     "label": "¿Para qué creen que sirve su tema y qué problema atiende?",
+     "labelSimple": "¿Para qué sirve? ¿Qué problema ayuda a resolver?",
+     "hint": "Es una suposición; en la fase 2 la contrastarán con la investigación."
+    },
+    {
+     "tipo": "lista",
+     "k": "q_i_pi",
+     "titulo": "Preguntas de investigación",
+     "label": "Tres preguntas que quieren responder con la investigación",
+     "labelSimple": "Tres preguntas que quieren contestar",
+     "n": 3,
+     "min": 2,
+     "item": "Pregunta"
+    },
+    {
+     "tipo": "text",
+     "k": "vid1",
+     "label": "Enlace a un video del equipo (opcional; puede ser en Lengua de Señas Mexicana)",
+     "placeholder": "https://drive.google.com/…",
+     "pdf": false
+    }
+   ],
+   "requeridos": [
+    "_foto",
+    "q_ci_nivel_de_desarrollo_real",
+    "q_i_obs",
+    "q_i_hip",
+    "q_i_pi"
+   ],
+   "foto": {
+    "requerida": true,
+    "tituloFigura": "Evidencia de campo: {tema}",
+    "instruccion": "Tomen una foto del lugar o de los materiales. Si aparecen personas, pidan permiso; nunca fotografíen rostros de menores. La foto se queda en este navegador y aparece como figura en su documento."
+   }
+  },
+  "investigacion": {
+   "titulo": "Investiguen el problema",
+   "nav": "Investigación",
+   "intro": "Busquen 3 artículos académicos sobre el problema de su tema, respondan las preguntas, redacten la introducción y hagan la entrevista.",
+   "introSimple": "Busquen 3 artículos. Contesten las preguntas. Escriban la introducción. Hagan la entrevista.",
+   "articulos": {
+    "n": 3,
+    "min": 3,
+    "intro": "Usen Google Académico, SciELO, Redalyc o la biblioteca. Prefieran artículos con DOI de los últimos diez años."
+   },
+   "pdfTitulo": "Planteamiento del problema",
+   "campos": [
+    {
+     "tipo": "textarea",
+     "k": "q_c_zona_de_desarrollo_proximo",
+     "titulo": "Zona de Desarrollo Próximo",
+     "label": "¿Qué relación tiene «Zona de Desarrollo Próximo» con su tema? Explíquenlo con apoyo de sus artículos.",
+     "labelSimple": "¿Cómo se relaciona «Zona de Desarrollo Próximo» con su tema?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_c_andamiaje",
+     "titulo": "Andamiaje",
+     "label": "¿Qué relación tiene «Andamiaje» con su tema? Explíquenlo con apoyo de sus artículos.",
+     "labelSimple": "¿Cómo se relaciona «Andamiaje» con su tema?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_v_pro",
+     "titulo": "El problema",
+     "label": "¿Qué problema atiende su tema? Defínanlo con sus palabras y con apoyo de los artículos.",
+     "labelSimple": "¿Qué problema atiende? Explíquenlo con sus palabras."
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_v_loc",
+     "titulo": "Relevancia en la Universidad Freire y sus escuelas de práctica",
+     "label": "¿Por qué este problema es importante en la Universidad Freire y sus escuelas de práctica? Den datos o ejemplos.",
+     "labelSimple": "¿Por qué importa aquí? Den un ejemplo o un dato."
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_v_con",
+     "titulo": "Contraste con la primera hipótesis",
+     "label": "¿Qué se confirmó y qué cambió respecto de lo que suponían en la fase 1?",
+     "labelSimple": "¿Qué cambió de lo que pensaban al inicio?"
+    }
+   ],
+   "introduccion": {
+    "min": 150,
+    "max": 400,
+    "label": "Introducción y contextualización",
+    "labelSimple": "Introducción: expliquen su tema y por qué importa",
+    "hint": "Presenten su tema, el problema que atiende y por qué importa. Citen al menos dos de sus artículos con el formato Autor (año)."
+   },
+   "requeridos": [
+    "articulos",
+    "q_c_zona_de_desarrollo_proximo",
+    "q_c_andamiaje",
+    "q_v_pro",
+    "q_v_loc",
+    "q_v_con",
+    "intro_texto",
+    "entrevista"
+   ],
+   "entrevista": {
+    "titulo": "Entrevista",
+    "intro": "Lleven las preguntas guía y 4 preguntas propias. Pidan permiso para tomar notas.",
+    "introSimple": "Hagan las preguntas guía y 4 preguntas suyas.",
+    "guia": [
+     "¿Cómo empezó esta iniciativa y quién es responsable?",
+     "¿Qué problema resuelve y qué resultados han observado?",
+     "¿Qué se necesita para que funcione (personas, recursos, materiales) y cuáles son sus retos?",
+     "¿Cómo pueden participar los estudiantes?",
+     "¿Cómo identifica lo que cada estudiante ya puede hacer por sí mismo?",
+     "¿Qué tipo de ayuda ofrece cuando un estudiante se atora y cómo decide cuánta?"
+    ],
+    "propias": 4,
+    "propiasMin": 4
+   },
+   "ia": {
+    "titulo": "Revisión con un asistente de IA (opcional)",
+    "intro": "Cuando tengan su investigación, pídanle a un asistente de IA que la revise como un <b>árbitro académico</b>. No escribe por ustedes: pregunta, señala huecos y les pide verificar.",
+    "introSimple": "Una IA revisa su trabajo y les hace preguntas. No escribe por ustedes.",
+    "voces": [
+     {
+      "nombre": "Árbitro de fuentes",
+      "texto": "Pregunta si verificaron cada DOI y si el artículo dice lo que ustedes afirman."
+     },
+     {
+      "nombre": "Árbitro de argumento",
+      "texto": "Señala afirmaciones sin evidencia y saltos entre el problema general y su contexto."
+     }
+    ],
+    "prompt": [
+     "Vas a actuar como un ÁRBITRO ACADÉMICO que revisa la investigación de un equipo de estudiantes universitarios de Licenciatura en Pedagogía · 4.º cuatrimestre. El trabajo es sobre {tema} y el problema que atiende: {problema}.",
+     "",
+     "FORMATO: escribe en texto claro y en párrafos cortos, sin audio. Si escribimos con errores, entiéndenos y no corrijas la redacción.",
+     "",
+     "RONDAS: máximo 5. Haz una sola pregunta por ronda y espera nuestra respuesta.",
+     "- Ronda 1: pregúntanos cómo verificamos que cada artículo existe y que su DOI es correcto.",
+     "- Ronda 2: elige una afirmación de nuestra introducción y pregúntanos qué artículo la sostiene.",
+     "- Ronda 3: revisa nuestras referencias APA 7 y dinos qué elemento falta en una, sin escribirla por nosotros.",
+     "- Rondas 4 y 5: señala un hueco entre el problema general y lo que ocurre en la Universidad Freire y sus escuelas de práctica, y pregúntanos cómo lo cubriríamos.",
+     "",
+     "PROHIBIDO: redactar párrafos por nosotros; inventar artículos, autores, DOI o datos; decir que una fuente existe si no puedes comprobarlo.",
+     "",
+     "CIERRE: tres líneas con lo más sólido de nuestra investigación, lo más débil y una sola pregunta para que reflexionemos.",
+     "",
+     "{investigacion}"
+    ]
+   }
+  },
+  "presentacion": {
+   "titulo": "Presenten sus hallazgos",
+   "nav": "Presentación",
+   "intro": "Cierren la investigación, elijan su producto final y descarguen su documento académico en PDF con formato APA: el producto va incluido como apéndice.",
+   "introSimple": "Escriban sus conclusiones. Elijan su producto. Descarguen el PDF.",
+   "pdfTitulo": "Hallazgos, propuesta y conclusiones",
+   "productos": [
+    "infografía",
+    "cartel",
+    "presentación",
+    "video",
+    "reporte técnico"
+   ],
+   "campos": [
+    {
+     "tipo": "lista",
+     "k": "q_p_hal",
+     "titulo": "Hallazgos principales",
+     "label": "Tres hallazgos que su producto final debe comunicar",
+     "labelSimple": "Tres ideas importantes que encontraron",
+     "n": 3,
+     "min": 3,
+     "item": "Hallazgo"
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_p_pro",
+     "titulo": "Propuesta",
+     "label": "¿Qué proponen para mejorar, ampliar o difundir su tema? Expliquen por qué es viable.",
+     "labelSimple": "¿Qué proponen? ¿Por qué se puede hacer?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_p_con",
+     "titulo": "Conclusiones",
+     "label": "Respondan sus preguntas de investigación de la fase 1 con lo que encontraron.",
+     "labelSimple": "Contesten sus preguntas del inicio."
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_p_ref",
+     "titulo": "Reflexión del equipo",
+     "label": "¿Qué aprendieron, cómo lo aprendieron y qué harían distinto?",
+     "labelSimple": "¿Qué aprendieron? ¿Qué harían diferente?"
+    },
+    {
+     "tipo": "textarea",
+     "k": "q_xmx40ioa40",
+     "titulo": "Retiro gradual de la ayuda",
+     "label": "¿Cómo retirarían gradualmente la ayuda en su estrategia de andamiaje?",
+     "labelSimple": "¿Cómo quitarían la ayuda poco a poco?"
+    },
+    {
+     "tipo": "text",
+     "k": "producto",
+     "label": "Enlace a su producto en línea (obligatorio si eligen video; opcional en los demás)",
+     "placeholder": "https://…",
+     "pdf": false
+    },
+    {
+     "tipo": "text",
+     "k": "vid3",
+     "label": "Enlace a un video de presentación (opcional; puede ser en Lengua de Señas Mexicana)",
+     "placeholder": "https://…",
+     "pdf": false
+    }
+   ],
+   "requeridos": [
+    "q_p_hal",
+    "q_p_pro",
+    "q_p_con",
+    "q_p_ref",
+    "q_xmx40ioa40",
+    "producto_final"
+   ]
+  }
+ },
+ "rubrica": {
+  "titulo": "Cómo se evalúa · 4 dimensiones",
+  "encabezados": [
+   "Dimensión",
+   "Nivel avanzado"
+  ],
+  "filas": [
+   [
+    "Observación e hipótesis",
+    "Distinguen lo observado de lo supuesto y formulan preguntas que la investigación puede responder."
+   ],
+   [
+    "Fuentes y APA 7",
+    "3 artículos verificables, citados en el texto con Autor (año) y referenciados sin errores de formato."
+   ],
+   [
+    "Contextualización",
+    "Relacionan el problema general con datos de la Universidad Freire y sus escuelas de práctica e integran la entrevista."
+   ],
+   [
+    "Propuesta y reflexión",
+    "Proponen una acción viable sustentada en los hallazgos y explican qué aprendieron y cómo."
+   ]
+  ],
+  "nota": "La conversión a calificación corresponde al programa institucional."
+ }
+}

@@ -195,3 +195,11 @@ html[data-estilo="moderno"] section.step{border-radius:14px;border-left:8px soli
 html[data-estilo="moderno"] .who,html[data-estilo="moderno"] .tema,html[data-estilo="moderno"] .art,html[data-estilo="moderno"] .pdfbox{border-radius:10px}
 html[data-estilo="moderno"] .btn{border-radius:10px}
 body.bv section.step{border-color:#fff}
+
+/* producto final a elegir (fase 3) */
+.productos-al{margin:14px 0}
+.prod-radios{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.prod-radios label{align-items:flex-start}
+.prod-radios span{display:flex;flex-direction:column;gap:2px}
+.prod-radios small{font-weight:400;color:var(--muted);font-size:14px;line-height:1.35}
+body.bv .prod-radios small{color:#ddd}

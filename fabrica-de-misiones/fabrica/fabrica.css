@@ -59,3 +59,16 @@ body.bv .box-err,body.bv .box-warn{color:#000}
 .preg details.sub{background:none;border:0;box-shadow:none;padding:0;margin:2px 0 0}
 .preg details.sub summary{font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;padding:0}
 .preg details.sub[open] summary{margin-bottom:6px}
+
+.subir{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0}
+.subir label.btn{cursor:pointer}
+.archivo{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--card)}
+.archivo b{flex:1 1 220px}
+.archivo .conceptos{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.archivo .conceptos span{background:var(--hatch);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.productos{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.productos label{display:flex;gap:6px;align-items:center;font-weight:600}
+.productos input{width:20px;height:20px;accent-color:var(--teal)}
+body.bv .archivo{background:#000;color:#fff;border-color:#fff}
+.check-logos{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:8px}
+.check-logos input{width:20px;height:20px;accent-color:var(--teal)}

@@ -6,7 +6,7 @@ window.BANCO_PREGUNTAS = {
   tipos: {
     observacion: 'Observación', previos: 'Conocimientos previos', hipotesis: 'Hipótesis', preguntas: 'Preguntas de investigación', actores: 'Actores',
     problema: 'Problema', contexto: 'Contexto local', causas: 'Causas y efectos', evidencia: 'Datos y evidencia', contraste: 'Contraste', disciplina: 'Mirada disciplinar', etica: 'Ética y sostenibilidad',
-    hallazgos: 'Hallazgos', propuesta: 'Propuesta', conclusion: 'Conclusiones', transferencia: 'Transferencia profesional', limites: 'Limitaciones', metacognicion: 'Metacognición'
+    documento: 'Del documento de tu clase', hallazgos: 'Hallazgos', propuesta: 'Propuesta', conclusion: 'Conclusiones', transferencia: 'Transferencia profesional', limites: 'Limitaciones', metacognicion: 'Metacognición'
   },
   introduccion: [
     { id: 'i-obs', tipo: 'observacion', rec: true, titulo: 'Observación', label: '¿Qué observaron? Describan solo lo que una cámara podría registrar.', labelSimple: '¿Qué vieron? Solo lo que se puede ver.', hint: 'Materiales, personas, estado, tamaño, ruidos, olores. Sin explicar todavía.' },

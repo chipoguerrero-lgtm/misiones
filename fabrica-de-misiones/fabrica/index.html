@@ -38,7 +38,7 @@
   </div>
   <div class="cols">
     <div><label class="q" for="d-docente">Tu nombre (como aparecerá)</label><input type="text" id="d-docente" data-d="docente"></div>
-    <div><label class="q" for="d-institucion">Institución</label><input type="text" id="d-institucion" data-d="institucion"></div>
+    <div><label class="q" for="d-institucion">Institución</label><input type="text" id="d-institucion" data-d="institucion"><label class="check-logos"><input type="checkbox" id="d-logos"> Incluir los logotipos de la UPSRJ e IEHL</label></div>
   </div>
   <div class="cols">
     <div><label class="q" for="d-grupos">Grupos<span class="hint">Sepáralos con comas.</span></label><input type="text" id="d-grupos" data-d="grupos" placeholder="GRUPO 2, GRUPO 07"></div>
@@ -49,13 +49,20 @@
   </div>
   <div class="cols">
     <div><label class="q" for="d-idioma">Idioma de la misión</label><select id="d-idioma" data-d="idioma"><option value="es">Español</option><option value="en">Inglés (con apoyo en español simplificado)</option></select></div>
-    <div><label class="q" for="d-producto">Producto final de la fase 3</label><select id="d-producto" data-d="producto"><option>infografía</option><option>presentación</option><option>cartel</option><option>video</option><option>reporte técnico</option></select></div>
+    <div><span class="q">Productos que pueden elegir los equipos<span class="hint">Cada equipo elige uno; se entrega dentro de su PDF con formato APA.</span></span><div class="productos" id="productos"></div></div>
   </div>
   <label class="q" for="d-objetivo">Objetivo de aprendizaje<span class="hint">Qué será capaz de hacer el equipo al terminar. Usa verbos observables.</span></label>
   <textarea id="d-objetivo" data-d="objetivo" placeholder="Ej.: Contrastar una práctica de sustentabilidad del campus con la evidencia académica y proponer una mejora viable."></textarea>
   <p class="status" id="verbos" aria-live="polite"></p>
-  <label class="q" for="d-contenido">Contenido técnico de tu clase (opcional)<span class="hint">Pega apuntes, el temario o conceptos clave. Solo se usa cuando pides sugerencias a la IA en los pasos 2 y 3.</span></label>
-  <textarea id="d-contenido" data-d="contenido" style="min-height:120px"></textarea>
+  <label class="q" for="d-contenido">Contenido técnico de tu clase (opcional)<span class="hint">Sube tu presentación, tus apuntes o tu antología, o pega el texto. La fábrica detecta los conceptos clave y propone preguntas con ellos en el paso 3; la IA también los usa cuando le pides sugerencias.</span></label>
+  <div class="subir">
+    <label class="btn teal" for="d-archivo" tabindex="0" role="button">📎 Subir archivo de mi clase</label>
+    <input type="file" id="d-archivo" accept=".pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple class="sr">
+    <span class="fict">PDF, PowerPoint (.pptx) o Word (.docx). El archivo se lee en tu computadora; no se sube a ningún servidor.</span>
+  </div>
+  <p class="status" id="archivoSt" aria-live="polite"></p>
+  <div id="archivosLista"></div>
+  <textarea id="d-contenido" data-d="contenido" style="min-height:120px" placeholder="O pega aquí el texto de tus apuntes."></textarea>
 </section>
 
 <!-- 2 · TEMAS -->
@@ -131,6 +138,7 @@
 <script src="banco.js"></script>
 <script src="../taller/validar.js"></script>
 <script src="../motor/vendor/jszip.min.js"></script>
+<script src="archivos-clase.js"></script>
 <script src="fabrica.js"></script>
 </body>
 </html>

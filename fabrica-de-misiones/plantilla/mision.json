@@ -204,8 +204,8 @@
    "titulo": "[Título de la fase de presentación]",
    "nav": "Presentación",
    "tiempo": "Sesión 4",
-   "intro": "Cierren la investigación y preparen su producto final (infografía o presentación). Descarguen su documento académico en PDF: es la base del producto.",
-   "introSimple": "Escriban sus conclusiones. Hagan su infografía. Descarguen el PDF.",
+   "intro": "Cierren la investigación, elijan su producto final y descarguen su documento académico en PDF con formato APA: el producto va incluido como apéndice.",
+   "introSimple": "Escriban sus conclusiones. Elijan su producto. Descarguen el PDF.",
    "pdfTitulo": "Hallazgos, propuesta y conclusiones",
    "campos": [
     {
@@ -241,7 +241,7 @@
     {
      "tipo": "text",
      "k": "producto",
-     "label": "Enlace a su infografía o presentación",
+     "label": "Enlace a su producto en línea (obligatorio si eligen video; opcional en los demás)",
      "placeholder": "https://…",
      "pdf": false
     },
@@ -258,7 +258,14 @@
     "propuesta",
     "conclusiones",
     "reflexion",
-    "producto"
+    "producto_final"
+   ],
+   "productos": [
+    "infografía",
+    "cartel",
+    "presentación",
+    "video",
+    "reporte técnico"
    ]
   }
  },

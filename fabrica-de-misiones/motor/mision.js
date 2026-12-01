@@ -18,6 +18,7 @@
   function ruta(p) { return !p ? '' : /^(https?:|data:|\/)/.test(p) ? p : RAIZ + p; }
   var PALETAS = ['upsrj', 'montana', 'oceano', 'terracota', 'ciruela'];
   var SUF = PREVIA ? (window.MISION_PREVIA_SUFIJO || '') : '';
+  if (PREVIA) { try { var ov = JSON.parse(localStorage.getItem('taller-cfg' + SUF) || 'null'); if (ov) { CFG = Object.assign({}, CFG, ov); } } catch (e) {} }
   function paleta() { var p = PREVIA && store('taller-paleta' + SUF) || CFG.paleta; return PALETAS.indexOf(p) > -1 ? p : 'upsrj'; }
   function estilo() { var e = PREVIA && store('taller-estilo' + SUF) || CFG.estilo; return ['cuaderno', 'academico', 'moderno'].indexOf(e) > -1 ? e : 'cuaderno'; }
   var app = document.getElementById('app');
@@ -38,6 +39,9 @@
       copyBtn: 'Copiar instrucciones y nuestra investigación', openBtn: 'Abrir {p} ↗', seeText: 'Ver el texto que van a pegar', copied: '¡Copiado!', iaLink: 'Enlace de la conversación', iaPaste: 'Si su asistente no permite compartir, peguen aquí la conversación', iaUse: 'Para qué usaron la IA y qué cambiaron después', iaUseHint: 'Aparece en el documento como declaración de uso de IA.',
       send: 'Enviar esta fase al docente', sendFinal: 'Enviar la entrega final', sending: 'Enviando…', sent: '✓ Enviado el {d}. Si corrigen algo, pueden reenviar: cuenta el último envío.', fail: 'No se pudo enviar. Revisen la conexión; su trabajo sigue guardado en este navegador.',
       test: 'Modo de prueba: esta página todavía no está conectada a la hoja del docente, así que no se envió nada.', preview: 'Vista previa del docente: aquí no se envía nada.', sendFirst: 'Antes de enviar, completen grupo, equipo e integrantes en la parte de arriba.', missing: 'Les falta completar: ', or: ' o ',
+      prodTitle: 'Su producto final', prodHint: 'Elijan uno. Se entrega dentro de su PDF, como apéndice con formato APA.', prodLink: 'Si eligen video, el enlace es obligatorio.',
+      prod: { 'infografía': 'Infografía: una página vertical con su foto, sus hallazgos y su propuesta.', 'cartel': 'Cartel: una página horizontal en tres columnas, para imprimir o proyectar.', 'presentación': 'Presentación: diapositivas horizontales, una por idea, con sus fuentes al final.', 'video': 'Video: guion por escenas dentro del PDF y el enlace a su video.', 'reporte técnico': 'Reporte técnico: el documento completo, con resumen y palabras clave.' },
+      prodReq: 'el producto final (y su enlace, si es video)', prodPdf: ' Incluye su {p} como apéndice.',
       pdfTitle: 'Su documento académico', pdfText: 'Reúne todo lo que escribieron en un documento con formato APA 7: portada, introducción, desarrollo, figura, referencias y declaración de uso de IA.', pdfBtn: 'Descargar documento en PDF', pdfDraft: 'Aún faltan partes ({f}). Se descargará como BORRADOR.', pdfFail: 'No se pudo crear el PDF. Recarguen la página e inténtenlo de nuevo.',
       rubric: 'Cómo se evalúa', saved: 'Guardado en este navegador.', words: 'palabras', wcount: 'Palabras: {n} (de {a} a {b})', extra: ' · sobran {n}', short: ' · faltan {n}', listDone: '{f} de {n}', item: 'Punto',
       loadFail: '<h1>No se pudo cargar la misión</h1><p>Recarguen la página. Si sigue el problema, avisen a su docente.</p>', badJson: '<h1>El archivo mision.json tiene un error</h1><p>Revísenlo en el taller del docente (carpeta <b>taller/</b>).</p>',
@@ -55,6 +59,9 @@
       copyBtn: 'Copy instructions and our research', openBtn: 'Open {p} ↗', seeText: 'See the text you will paste', copied: 'Copied!', iaLink: 'Link to the conversation', iaPaste: 'If your assistant cannot share, paste the conversation here', iaUse: 'What you used the AI for and what you changed afterwards', iaUseHint: 'It appears in your paper as the AI use statement.',
       send: 'Send this phase to your teacher', sendFinal: 'Send the final delivery', sending: 'Sending…', sent: '✓ Sent on {d}. If you correct something, you can send it again: the last one counts.', fail: 'It could not be sent. Check the connection; your work is still saved in this browser.',
       test: 'Test mode: this page is not connected to your teacher’s sheet yet, so nothing was sent.', preview: 'Teacher preview: nothing is sent from here.', sendFirst: 'Before sending, complete group, team and members at the top.', missing: 'You still need: ', or: ' or ',
+      prodTitle: 'Your final product', prodHint: 'Choose one. It is delivered inside your PDF as an APA appendix.', prodLink: 'If you choose video, the link is required.',
+      prod: { 'infografía': 'Infographic: one portrait page with your photo, findings and proposal.', 'cartel': 'Poster: one landscape page in three columns, to print or project.', 'presentación': 'Presentation: landscape slides, one idea each, with your sources at the end.', 'video': 'Video: a scene-by-scene script in the PDF and the link to your video.', 'reporte técnico': 'Technical report: the full paper, with abstract and keywords.' },
+      prodReq: 'the final product (and its link, if it is a video)', prodPdf: ' It includes your {p} as an appendix.',
       pdfTitle: 'Your academic paper', pdfText: 'It puts everything you wrote into an APA 7 paper: title page, introduction, body, figure, references and AI use statement.', pdfBtn: 'Download paper as PDF', pdfDraft: 'Some parts are missing ({f}). It will download as a DRAFT.', pdfFail: 'The PDF could not be created. Reload the page and try again.',
       rubric: 'How it is assessed', saved: 'Saved in this browser.', words: 'words', wcount: 'Words: {n} ({a} to {b})', extra: ' · {n} too many', short: ' · {n} to go', listDone: '{f} of {n}', item: 'Item',
       loadFail: '<h1>The mission could not load</h1><p>Reload the page. If it still fails, tell your teacher.</p>', badJson: '<h1>The file mision.json has an error</h1><p>Check it in the teacher workshop (folder <b>taller/</b>).</p>',
@@ -123,6 +130,7 @@
     if (k === '_foto') return !!(data._foto && v('_foto_alt'));
     if (k === 'articulos') return artsCompletos() >= minArt();
     if (k === 'entrevista') return entrevistaCompleta();
+    if (k === 'producto_final') return !!v('producto_tipo') && (v('producto_tipo') !== 'video' || !!v('producto'));
     if (PAL[k]) { var c = PAL[k], n = cuenta(data[k]); return n >= c.min && n <= c.max; }
     if (LIS[k]) { var l = LIS[k], f = 0; for (var i = 1; i <= l.n; i++) if (v(k + '_' + i)) f++; return f >= (l.min || l.n); }
     return !!v(k);
@@ -133,6 +141,7 @@
     if (k === '_foto') return T('photoReq');
     if (k === 'articulos') return T('articles', { f: artsCompletos(), n: minArt() });
     if (k === 'entrevista') return T('interviewDone');
+    if (k === 'producto_final') return T('prodReq');
     if (k === 'intro_texto') return T('q')[0] + T('intro') + T('q')[1];
     var l = k; [1, 2, 3].forEach(function (n) { (F(n).campos || []).forEach(function walk(c) { if (c.tipo === 'columnas') c.campos.forEach(walk); else if (c.k === k) l = sinHtml(c.label); }); });
     return T('q')[0] + l + T('q')[1];
@@ -355,16 +364,24 @@
   function fase3() {
     var f = F(3), s = h('section', { 'class': 'step', id: 'fase3' }), c = cabecera(s, 3, f);
     if (f.consigna) c.appendChild(h('div', { 'class': 'prompt' }, both(f.consigna, f.consignaSimple)));
+    if (f.productos && f.productos.length) {
+      var pr = h('div', { 'class': 'productos-al' }), txp = (TXT[lang()] || TXT.es).prod;
+      pr.innerHTML = '<label class="q">' + T('prodTitle') + '<span class="hint">' + T('prodHint') + '</span></label><div class="radios prod-radios" role="radiogroup" aria-label="' + esc(T('prodTitle')) + '">' +
+        f.productos.map(function (p) { return '<label><input type="radio" name="producto_tipo" value="' + esc(p) + '" data-k="producto_tipo"><span><b>' + esc(p.charAt(0).toUpperCase() + p.slice(1)) + '</b><small>' + esc((txp[p] || '').replace(/^[^:]+:\s*/, '')) + '</small></span></label>'; }).join('') + '</div><p class="hint">' + T('prodLink') + '</p>';
+      c.appendChild(pr);
+    }
     (f.campos || []).forEach(function (x) { c.appendChild(campo(x)); });
     var pb = h('div', { 'class': 'pdfbox' });
     pb.innerHTML = '<h3>' + T('pdfTitle') + '</h3><p>' + T('pdfText') + '</p><div class="row"><button class="btn teal" type="button">📄 ' + T('pdfBtn') + '</button></div><p class="status" aria-live="polite"></p>';
     c.appendChild(pb);
     var pbtn = pb.querySelector('button'), pst = pb.querySelector('.status');
+    refreshers.push(function () { pb.querySelector('p').textContent = T('pdfText') + (v('producto_tipo') && v('producto_tipo') !== 'reporte técnico' ? T('prodPdf', { p: v('producto_tipo') }) : ''); });
     refreshers.push(function () { var fl = faltanDoc(); pst.className = 'status' + (fl.length ? ' err' : ''); pst.textContent = fl.length ? T('pdfDraft', { f: fl.map(labelOf).join(', ') }) : ''; });
     pbtn.addEventListener('click', function () {
       try {
         if (!window.MisionPDF || !window.jspdf) throw new Error('sin jsPDF');
-        var t = tema(), doc = window.MisionPDF.crear({ M: M, data: data, tema: t, cfg: CFG, integrantes: integrantes(), borrador: faltanDoc().length > 0, apellidoCita: apellidoCita, ia: iaNombre(), lang: lang() });
+        var cs = getComputedStyle(document.documentElement), col = function (n) { return (cs.getPropertyValue(n) || '').trim(); };
+        var t = tema(), doc = window.MisionPDF.crear({ colores: { ink: col('--ink'), blue: col('--blue'), teal: col('--teal'), hatch: col('--hatch'), yellow: col('--yellow'), ground: col('--ground') }, producto: F(3).productos ? v('producto_tipo') : '', M: M, data: data, tema: t, cfg: CFG, integrantes: integrantes(), borrador: faltanDoc().length > 0, apellidoCita: apellidoCita, ia: iaNombre(), lang: lang() });
         doc.save(((t ? t.id : M.id) + '-' + M.id).replace(/[^a-z0-9-]+/gi, '-') + '.pdf');
       } catch (e) { pst.className = 'status err'; pst.textContent = T('pdfFail'); }
     });

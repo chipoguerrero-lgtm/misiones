@@ -19,6 +19,7 @@
     ['academico', 'Académico', 'Títulos con serifa, aspecto de documento.', "Georgia,'Times New Roman',serif"],
     ['moderno', 'Moderno', 'Títulos en negrita, bloques con borde de color.', "inherit;font-weight:800"]
   ];
+  var PRODUCTOS = ['infografía', 'cartel', 'presentación', 'video', 'reporte técnico'];
   var ENFOQUES = {
     guiada: { nombre: 'Guiada', desc: 'Más apoyos: pistas en cada pregunta, dos artículos, textos más cortos y menos preguntas propias en la entrevista.', puntos: ['Pistas visibles en cada pregunta', '{a} artículos académicos', 'Introducción de 100 a 300 palabras', 'Entrevista con 2 preguntas propias'] },
     equilibrada: { nombre: 'Equilibrada', desc: 'La estructura tal como la diseñaste.', puntos: ['Pistas visibles en cada pregunta', '{a} artículos académicos', 'Introducción de 150 a 400 palabras', 'Entrevista con 4 preguntas propias'] },
@@ -32,7 +33,8 @@
     var ent = {}; B.entrevista.forEach(function (q) { if (q.rec) ent[q.id] = true; });
     return {
       paso: 1,
-      d: { titulo: '', asunto: '', asignatura: '', programa: '', campo: '', lugar: 'Querétaro y la universidad', docente: CFG.docente && CFG.docente !== 'Nombre del docente' ? CFG.docente : '', institucion: CFG.institucion || '', grupos: '', emin: 2, emax: 5, idioma: 'es', producto: 'infografía', objetivo: '', contenido: '' },
+      d: { titulo: '', asunto: '', asignatura: '', programa: '', campo: '', lugar: 'Querétaro y la universidad', docente: CFG.docente && CFG.docente !== 'Nombre del docente' ? CFG.docente : '', institucion: CFG.institucion || '', grupos: '', emin: 2, emax: 5, idioma: 'es', productos: PRODUCTOS.slice(), objetivo: '', contenido: '' },
+      archivos: [],
       temas: [{ nombre: '', pista: '', problema: '', buscar: '' }, { nombre: '', pista: '', problema: '', buscar: '' }, { nombre: '', pista: '', problema: '', buscar: '' }],
       sel: sel, edit: {}, extra: { introduccion: [], investigacion: [], presentacion: [] },
       ent: ent, entExtra: [], foto: true, entrevista: true, ia: true, articulos: 3,
@@ -41,6 +43,8 @@
     };
   }
   var S = cargar() || nuevo();
+  if (!S.d.productos) S.d.productos = PRODUCTOS.slice();
+  if (!S.archivos) S.archivos = [];
   function cargar() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); $('guardado').textContent = 'Guardado en este navegador.'; } catch (e) { $('guardado').textContent = 'No se pudo guardar en este navegador.'; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -83,6 +87,57 @@
     $('verbos').textContent = vagos.length ? 'El objetivo usa «' + vagos.join('», «') + '», que no se puede observar. Prueba con: ' + B.verbosObservables.join(', ') + '.' : '';
   }
   revisarVerbos();
+  function pintarProductos() {
+    $('productos').innerHTML = PRODUCTOS.map(function (p) { return '<label><input type="checkbox" data-prod="' + p + '"' + (S.d.productos.indexOf(p) > -1 ? ' checked' : '') + '>' + p.charAt(0).toUpperCase() + p.slice(1) + '</label>'; }).join('');
+  }
+  pintarProductos();
+  if (S.d.logos == null) S.d.logos = true;
+  $('d-logos').checked = S.d.logos !== false;
+  $('d-logos').addEventListener('change', function () { S.d.logos = this.checked; S.opciones = null; guardar(); });
+  $('productos').addEventListener('change', function (e) {
+    var p = e.target.dataset.prod; if (!p) return;
+    S.d.productos = PRODUCTOS.filter(function (x) { var el = document.querySelector('[data-prod="' + x + '"]'); return el && el.checked; });
+    if (!S.d.productos.length) { S.d.productos = [p]; e.target.checked = true; }
+    guardar();
+  });
+
+  // archivos de la clase (PDF, PowerPoint, Word)
+  function pintarArchivos() {
+    $('archivosLista').innerHTML = S.archivos.map(function (a, i) {
+      return '<div class="archivo"><b>📄 ' + esc(a.nombre) + '</b><span class="fict">' + a.palabras + ' palabras · ' + a.conceptos.length + ' conceptos clave</span><button class="btn alt mini" type="button" data-quitar-arch="' + i + '">Quitar</button>' +
+        (a.conceptos.length ? '<div class="conceptos">' + a.conceptos.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  pintarArchivos();
+  $('d-archivo').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files || []), st = $('archivoSt'); this.value = '';
+    if (!files.length) return;
+    st.className = 'status'; st.textContent = 'Leyendo ' + files.map(function (f) { return f.name; }).join(', ') + '…';
+    var hechos = 0, errores = [];
+    files.reduce(function (cad, f) {
+      return cad.then(function () { return window.leerArchivoClase(f); }).then(function (r) {
+        var txt = r.texto.trim(), pal = txt ? txt.split(/\s+/).length : 0;
+        if (!pal) { errores.push(f.name + ': no tiene texto que se pueda leer (¿es un escaneo?)'); return; }
+        S.d.contenido = (S.d.contenido ? S.d.contenido.trim() + '\n\n' : '') + '=== ' + f.name + ' ===\n' + txt;
+        S.archivos = S.archivos.filter(function (a) { return a.nombre !== f.name; });
+        S.archivos.push({ nombre: f.name, palabras: pal, conceptos: r.conceptos });
+        r.conceptos.slice(0, 2).forEach(function (c) { S.sel.investigacion['c-' + slug(c)] = true; });
+        hechos++;
+      }).catch(function (e) { errores.push(f.name + ': ' + e.message); });
+    }, Promise.resolve()).then(function () {
+      $('d-contenido').value = S.d.contenido; guardar(); pintarArchivos();
+      var n = conceptos().length;
+      st.className = 'status' + (errores.length ? ' err' : ' ok');
+      st.textContent = (hechos ? '✓ Leído' + (hechos > 1 ? 's ' + hechos + ' archivos' : '') + '. Encontré ' + n + ' conceptos clave: en el paso 3 verás preguntas con ellos, en el grupo «Del documento de tu clase».' : '') + (errores.length ? ' No se pudo leer: ' + errores.join(' · ') : '');
+    });
+  });
+  $('archivosLista').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-quitar-arch]'); if (!b) return;
+    var a = S.archivos.splice(+b.dataset.quitarArch, 1)[0];
+    if (a) S.d.contenido = String(S.d.contenido || '').replace(new RegExp('(\\n\\n)?=== ' + a.nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' ===\\n[\\s\\S]*?(?=\\n\\n=== |$)'), '').trim();
+    $('d-contenido').value = S.d.contenido; guardar(); pintarArchivos();
+  });
+  function conceptos() { var v = {}, o = []; S.archivos.forEach(function (a) { a.conceptos.forEach(function (c) { if (!v[c.toLowerCase()]) { v[c.toLowerCase()] = 1; o.push(c); } }); }); return o; }
 
   // ---------- 2 · temas ----------
   function pintarTemas() {
@@ -99,9 +154,17 @@
   $('addTema').addEventListener('click', function () { S.temas.push({ nombre: '', pista: '', problema: '', buscar: '' }); guardar(); pintarTemas(); var x = document.querySelectorAll('.tema-fila input'); if (x.length) x[x.length - 4].focus(); });
 
   // ---------- 3 · fases ----------
+  function qsDoc(fase) {
+    if (fase === 'presentacion') return [];
+    return conceptos().map(function (c) {
+      return fase === 'investigacion'
+        ? { id: 'c-' + slug(c), tipo: 'documento', titulo: c, label: '¿Qué relación tiene «' + c + '» con su tema? Explíquenlo con apoyo de sus artículos.', labelSimple: '¿Cómo se relaciona «' + c + '» con su tema?' }
+        : { id: 'ci-' + slug(c), tipo: 'documento', titulo: c + ' en lo observado', label: '¿Qué observaron en su tema que se relacione con «' + c + '»?', labelSimple: '¿Qué vieron que tenga que ver con «' + c + '»?' };
+    }).map(function (q) { var e = S.edit[q.id] || {}; return Object.assign({}, q, { label: e.label || q.label, labelSimple: e.labelSimple != null ? e.labelSimple : q.labelSimple, titulo: e.titulo || q.titulo }); });
+  }
   function qsDe(fase) {
-    return B[fase].map(function (q) { var e = S.edit[q.id] || {}; return Object.assign({}, q, { label: e.label || rellenar(q.label), labelSimple: e.labelSimple != null ? e.labelSimple : rellenar(q.labelSimple), titulo: e.titulo || rellenar(q.titulo) }); })
-      .concat(S.extra[fase].map(function (x) { return Object.assign({ tipo: 'propia' }, x); }));
+    return qsDoc(fase).concat(B[fase].map(function (q) { var e = S.edit[q.id] || {}; return Object.assign({}, q, { label: e.label || rellenar(q.label), labelSimple: e.labelSimple != null ? e.labelSimple : rellenar(q.labelSimple), titulo: e.titulo || rellenar(q.titulo) }); })
+      .concat(S.extra[fase].map(function (x) { return Object.assign({ tipo: 'propia' }, x); })));
   }
   function pintarFases() {
     $('faseTabs').innerHTML = FASES.map(function (f) { var n = Object.keys(S.sel[f[0]]).filter(function (k) { return S.sel[f[0]][k]; }).length; return '<button type="button" role="tab" aria-selected="' + (S.faseTab === f[0]) + '" data-fase="' + f[0] + '">' + f[1] + ' · ' + n + '</button>'; }).join('');
@@ -112,7 +175,7 @@
       '<label><input type="checkbox" data-op="ia"' + (S.ia ? ' checked' : '') + '> Incluir revisión con un asistente de IA (actúa como árbitro: pregunta y pide verificar; no redacta)</label>' +
       '<p class="fict" style="margin:0">La introducción con mínimo y máximo de palabras y las fichas de artículos con referencia APA 7 se incluyen siempre.</p></div>';
     var grupos = {}, orden = [];
-    qsDe(f).forEach(function (q) { var g = q.tipo === 'propia' ? 'Tus preguntas' : B.tipos[q.tipo]; if (!grupos[g]) { grupos[g] = []; orden.push(g); } grupos[g].push(q); });
+    qsDe(f).forEach(function (q) { var g = q.tipo === 'propia' ? 'Tus preguntas' : q.tipo === 'documento' ? '📄 Del documento de tu clase' : B.tipos[q.tipo]; if (!grupos[g]) { grupos[g] = []; orden.push(g); } grupos[g].push(q); });
     orden.forEach(function (g) { html += '<div class="grupo-q"><h4>' + esc(g) + '</h4>' + grupos[g].map(function (q) { return preg(f, q); }).join('') + '</div>'; });
     if (f === 'investigacion' && S.entrevista) {
       html += '<div class="grupo-q"><h4>Preguntas guía de la entrevista</h4>' + B.entrevista.map(function (q) { var e = S.edit[q.id] || {}; return preg('entrevista', { id: q.id, label: e.label || rellenar(q.texto), soloTexto: true }); }).join('') +
@@ -167,8 +230,9 @@
     var base = ['Eres un diseñador instruccional universitario. Ayúdame a diseñar una misión por equipos de tres fases (1 introducción: observar y formular hipótesis; 2 investigación: artículos académicos, contexto, entrevista; 3 presentación: hallazgos, propuesta, conclusiones, reflexión).', '',
       'Asignatura: ' + (S.d.asignatura || '—') + ' · Programa: ' + (S.d.programa || '—') + ' · Profesión: ' + (S.d.campo || '—'),
       'Tema general: ' + (S.d.asunto || '—') + ' · Contexto local: ' + (S.d.lugar || '—'),
-      'Objetivo de aprendizaje: ' + (S.d.objetivo || '—'), 'Producto final: ' + S.d.producto, '', 'Temas de los equipos:', temas, ''];
-    if (S.d.contenido) base.push('Contenido técnico de la clase:', S.d.contenido, '');
+      'Objetivo de aprendizaje: ' + (S.d.objetivo || '—'), 'Productos finales que pueden elegir los equipos: ' + S.d.productos.join(', '), '', 'Temas de los equipos:', temas, ''];
+    if (S.d.contenido) base.push('Contenido técnico de la clase' + (S.archivos.length ? ' (extraído de: ' + S.archivos.map(function (a) { return a.nombre; }).join(', ') + ')' : '') + ':', S.d.contenido.length > 20000 ? S.d.contenido.slice(0, 20000) + '\n[…texto recortado]' : S.d.contenido, '');
+    if (conceptos().length) base.push('Conceptos clave de la clase: ' + conceptos().join('; '), 'Usa estos conceptos en las preguntas.', '');
     if (tipo === 'temas') base.push('Propón entre 6 y 9 temas, uno por equipo, adecuados al objetivo y al contexto local. No inventes ubicaciones, cifras ni nombres de personas: si no los sabes, escribe [completar].',
       '', 'RESPONDE SOLO con líneas en este formato exacto, una por tema, sin numerar y sin texto adicional:', 'TEMA | nombre del tema | pista: dónde o por dónde empezar | problema de partida | palabras de búsqueda separadas por comas');
     else base.push('Propón preguntas específicas para este contenido: 3 para la fase 1, 4 para la fase 2, 3 para la fase 3 y 3 preguntas guía para una entrevista. Usa verbos observables; evita preguntas que se respondan con sí o no o que solo pidan memorizar. Cada pregunta debe tener una versión simplificada: frases cortas y palabras comunes, para estudiantes Sordos que leen español como segunda lengua.',
@@ -234,7 +298,8 @@
     var f3 = elegidas('presentacion').map(function (q) { return campoDe(q, enfoque); });
     if (enfoque === 'autonoma' && !S.sel.presentacion['p-lim']) { var l = B.presentacion.filter(function (q) { return q.id === 'p-lim'; })[0]; f3.push(campoDe(Object.assign({}, l, { label: rellenar(l.label), labelSimple: rellenar(l.labelSimple), titulo: rellenar(l.titulo) }), enfoque)); }
     f1.push({ tipo: 'text', k: 'vid1', label: 'Enlace a un video del equipo (opcional; puede ser en Lengua de Señas Mexicana)', placeholder: 'https://drive.google.com/…', pdf: false });
-    f3.push({ tipo: 'text', k: 'producto', label: 'Enlace a su ' + d.producto, placeholder: 'https://…', pdf: false });
+    var prods = (d.productos && d.productos.length ? d.productos : PRODUCTOS);
+    f3.push({ tipo: 'text', k: 'producto', label: 'Enlace a su producto en línea (obligatorio si eligen video; opcional en los demás)', placeholder: 'https://…', pdf: false });
     f3.push({ tipo: 'text', k: 'vid3', label: 'Enlace a un video de presentación (opcional; puede ser en Lengua de Señas Mexicana)', placeholder: 'https://…', pdf: false });
     var req = function (lista, extra) { return extra.concat(lista.filter(function (c) { return c.pdf !== false; }).map(function (c) { return c.k; })); };
     var guia = B.entrevista.filter(function (q) { return S.ent[q.id]; }).map(function (q) { return (S.edit[q.id] || {}).label || rellenar(q.texto); }).concat(S.entExtra.map(function (x) { return x.label; }));
@@ -250,7 +315,7 @@
     if (d.docente && d.docente !== CFG.docente) m.docente = d.docente;
     var gr = String(d.grupos || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); if (gr.length) m.grupos = gr;
     m.equipo = { min: +d.emin || 1, max: Math.max(+d.emax || 5, +d.emin || 1) };
-    m.lead = (d.objetivo ? '<b>Objetivo:</b> ' + esc(d.objetivo) + ' ' : '') + 'Cada equipo trabaja un tema distinto en tres fases: lo conoce y lo observa, investiga el problema que atiende y presenta sus hallazgos en un documento académico y un' + (/^(infograf|present)/.test(d.producto) ? 'a ' : ' ') + esc(d.producto) + '.';
+    m.lead = (d.objetivo ? '<b>Objetivo:</b> ' + esc(d.objetivo) + ' ' : '') + 'Cada equipo trabaja un tema distinto en tres fases: lo conoce y lo observa, investiga el problema que atiende y presenta sus hallazgos en un documento académico con formato APA que incluye el producto que elijan' + (prods.length > 1 ? ': ' + prods.join(', ').replace(/, ([^,]*)$/, ' o $1') : ': ' + prods[0]) + '.';
     m.leadSimple = 'Su equipo tiene un tema. 1. Lo conocen y lo observan. 2. Lo investigan. 3. Presentan lo que aprendieron.';
     m.temas = temas;
     m.documento = { titulo: '{tema}' + (d.asunto ? ': ' + d.asunto : '') };
@@ -264,10 +329,10 @@
         pdfTitulo: 'Planteamiento del problema', campos: f2,
         introduccion: { min: enfoque === 'guiada' ? 100 : enfoque === 'autonoma' ? 250 : 150, max: enfoque === 'guiada' ? 300 : enfoque === 'autonoma' ? 600 : 400, label: 'Introducción y contextualización', labelSimple: 'Introducción: expliquen su tema y por qué importa', hint: enfoque === 'autonoma' ? undefined : 'Presenten su tema, el problema que atiende y por qué importa. Citen al menos dos de sus artículos con el formato Autor (año).' },
         requeridos: ['articulos'].concat(req(f2, [])).concat(['intro_texto']).concat(S.entrevista ? ['entrevista'] : []) },
-      presentacion: { titulo: 'Presenten sus hallazgos', nav: 'Presentación', intro: 'Cierren la investigación, preparen su ' + d.producto + ' y descarguen su documento académico en PDF: es la base del producto.', introSimple: 'Escriban sus conclusiones. Hagan su ' + d.producto + '. Descarguen el PDF.',
-        pdfTitulo: 'Hallazgos, propuesta y conclusiones', campos: f3, requeridos: req(f3, []).concat(['producto']) }
+      presentacion: { titulo: 'Presenten sus hallazgos', nav: 'Presentación', intro: 'Cierren la investigación, elijan su producto final y descarguen su documento académico en PDF con formato APA: el producto va incluido como apéndice.', introSimple: 'Escriban sus conclusiones. Elijan su producto. Descarguen el PDF.',
+        pdfTitulo: 'Hallazgos, propuesta y conclusiones', productos: prods, campos: f3, requeridos: req(f3, []).concat(['producto_final']) }
     };
-    if (S.foto) m.fases.introduccion.foto = { requerida: true, tituloFigura: 'Evidencia de campo: {tema}' };
+    if (S.foto) m.fases.introduccion.foto = { requerida: true, tituloFigura: 'Evidencia de campo: {tema}', instruccion: 'Tomen una foto del lugar o de los materiales. Si aparecen personas, pidan permiso; nunca fotografíen rostros de menores. La foto se queda en este navegador y aparece como figura en su documento.' };
     if (S.entrevista && guia.length) m.fases.investigacion.entrevista = { titulo: 'Entrevista', intro: 'Lleven las preguntas guía y ' + propias + ' preguntas propias. Pidan permiso para tomar notas.', introSimple: 'Hagan las preguntas guía y ' + propias + ' preguntas suyas.', guia: guia, propias: propias, propiasMin: propias };
     if (S.ia) m.fases.investigacion.ia = { titulo: 'Revisión con un asistente de IA (opcional)', intro: 'Cuando tengan su investigación, pídanle a un asistente de IA que la revise como un <b>árbitro académico</b>. No escribe por ustedes: pregunta, señala huecos y les pide verificar.', introSimple: 'Una IA revisa su trabajo y les hace preguntas. No escribe por ustedes.',
       voces: [{ nombre: 'Árbitro de fuentes', texto: 'Pregunta si verificaron cada DOI y si el artículo dice lo que ustedes afirman.' }, { nombre: 'Árbitro de argumento', texto: 'Señala afirmaciones sin evidencia y saltos entre el problema general y su contexto.' }],
@@ -309,7 +374,7 @@
   }
   function prepararPrevia(i) {
     var o = S.opciones[i], v = 'abc'.charAt(i);
-    try { localStorage.setItem('taller-mision-' + v, JSON.stringify(construir(o.enfoque))); localStorage.setItem('taller-paleta-' + v, JSON.stringify(o.paleta)); localStorage.setItem('taller-estilo-' + v, JSON.stringify(o.estilo)); localStorage.removeItem('previa-' + v + '-' + slug(S.d.titulo || S.d.asunto)); } catch (e) {}
+    try { localStorage.setItem('taller-mision-' + v, JSON.stringify(construir(o.enfoque))); localStorage.setItem('taller-paleta-' + v, JSON.stringify(o.paleta)); localStorage.setItem('taller-estilo-' + v, JSON.stringify(o.estilo)); var ov = {}; if (S.d.institucion) ov.institucion = S.d.institucion; if (S.d.docente) ov.docente = S.d.docente; if (S.d.logos === false) ov.logos = []; localStorage.setItem('taller-cfg-' + v, JSON.stringify(ov)); localStorage.removeItem('previa-' + v + '-' + slug(S.d.titulo || S.d.asunto)); } catch (e) {}
     var fr = document.querySelector('iframe[data-v="' + v + '"]'); if (fr) fr.src = '../taller/previa.html?v=' + v + '&t=' + Date.now();
   }
   $('opciones').addEventListener('change', function (e) { var s = e.target.closest('[data-cambia]'); if (!s) return; var i = +s.closest('.opcion').dataset.op; S.opciones[i][s.dataset.cambia] = s.value; guardar(); prepararPrevia(i); mostrarFinal(); });
@@ -329,6 +394,7 @@
     if (S.d.docente) rep('docente', S.d.docente);
     if (S.d.institucion) rep('institucion', S.d.institucion);
     rep('paleta', o.paleta); rep('estilo', o.estilo);
+    if (S.d.logos === false) txt = txt.replace(/logos:\s*\[[\s\S]*?\n\s*\],/, 'logos: [],');
     return txt;
   }
   function entrada(m) { return { id: m.id, titulo: m.titulo, asignatura: m.asignatura, programa: m.programa, grupos: (m.grupos || []).join(', '), caso: m.descripcion }; }

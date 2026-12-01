@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller del docente · Misiones por equipos</title>
+<link rel="stylesheet" href="../motor/mision.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tabs button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+#json{min-height:340px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.res-list{margin:10px 0 0 22px}
+.res-list li{margin:4px 0}
+.box-ok{background:var(--tealbg);border-radius:14px;padding:12px 16px;margin:12px 0}
+.box-err{background:#FDECEA;border-radius:14px;padding:12px 16px;margin:12px 0}
+.box-warn{background:var(--warn);border-radius:14px;padding:12px 16px;margin:12px 0}
+
+.paletas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.paleta{border:3px solid var(--line);border-radius:18px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:#111}
+.paleta[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--yellow)}
+.paleta .sw{display:flex;height:54px;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.paleta .sw span{flex:1}
+.paleta .muestra{border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.paleta .muestra b{display:block;font-family:'Kalam',cursive;font-size:20px}
+.paleta .muestra i{display:inline-block;font-style:normal;color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+iframe{width:100%;height:760px;border:2px solid var(--line);border-radius:18px;background:#fff;margin-top:12px}
+ol.pasos-gh{margin:10px 0 0 22px}
+ol.pasos-gh li{margin:8px 0}
+code{background:#F1EFE9;border-radius:6px;padding:1px 6px;font-size:.92em}
+body.bv .box-ok,body.bv .box-err,body.bv .box-warn{color:#000}
+body.bv code{background:#222;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="a11y" role="group" aria-label="Opciones de accesibilidad">
+    <button type="button" data-a="bv" aria-pressed="false">Baja visión: letra grande y alto contraste</button>
+    <a href="../" style="align-self:center;font-weight:700">← Portada del sitio</a>
+    <a href="../fabrica/" style="align-self:center;font-weight:700">Fábrica de misiones (con clics) →</a>
+  </div>
+  <div class="eyebrow">Fábrica de misiones · solo para docentes</div>
+  <h1>Taller del docente</h1>
+  <p class="lead">Aquí conviertes el contenido técnico de tu clase en una misión por equipos de tres fases: introducción, investigación y presentación. Tú aportas el contenido; una IA arma la misión con la estructura ya probada; aquí la revisas, eliges los colores, la pruebas como si fueras estudiante y la descargas para subirla a tu GitHub.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-t="t1">1 · Diseña con IA</button>
+    <button type="button" role="tab" aria-selected="false" data-t="t2">2 · Revisa y prueba</button>
+    <button type="button" role="tab" aria-selected="false" data-t="t4">3 · Apariencia</button>
+    <button type="button" role="tab" aria-selected="false" data-t="t3">4 · Publica</button>
+  </div>
+</header>
+
+<main>
+<section class="step" id="t1" role="tabpanel">
+  <div class="stephead"><span class="stepnum">1</span><h2>Diseña con IA</h2><span class="time">10 a 20 min</span></div>
+  <p>Funciona con cualquier asistente: ChatGPT, Claude, Gemini, Copilot o el que use tu institución.</p>
+  <ol class="pasos-gh">
+    <li>Pulsa <b>Copiar el prompt diseñador</b>. Son las instrucciones que le enseñan a la IA la estructura de las tres fases, los principios pedagógicos y los apoyos de inclusión.</li>
+    <li>Abre tu asistente, pega el texto en un chat nuevo y, <b>al final</b>, pega el contenido técnico de tu clase: el tema, la lista de temas para los equipos (lugares, casos, problemas, procesos), apuntes o el programa.</li>
+    <li>Responde sus preguntas y revisa la propuesta de temas, preguntas guía y producto final.</li>
+    <li>Cuando te entregue el bloque de código <code>mision.json</code>, cópialo completo y pásalo a la pestaña <b>2 · Revisa y prueba</b>.</li>
+  </ol>
+  <div class="row">
+    <button class="btn teal" type="button" id="copiarPrompt">Copiar el prompt diseñador</button>
+    <button class="btn alt" type="button" id="copiarEjemplo">Copiar la misión de ejemplo (opcional)</button>
+  </div>
+  <p class="fict">La misión de ejemplo es Sustainability Mission (nueve buenas prácticas del campus). Si la pegas después del prompt, la IA imita su extensión y su tono.</p>
+  <div class="row" id="abrirIA"></div>
+  <details><summary>Ver el prompt diseñador</summary><pre class="out" id="verPrompt">Cargando…</pre></details>
+</section>
+
+<section class="step" id="t2" role="tabpanel" hidden>
+  <div class="stephead"><span class="stepnum">2</span><h2>Revisa y prueba</h2></div>
+  <p>Pega aquí el <code>mision.json</code> que te dio la IA. El taller revisa que funcione y que conserve la estructura y los apoyos de inclusión. Después pruébala como si fueras estudiante.</p>
+  <label class="q" for="json">Contenido de mision.json</label>
+  <textarea id="json" spellcheck="false" placeholder='{ "id": "mi-mision", … }'></textarea>
+  <div class="row">
+    <button class="btn teal" type="button" id="validar">Revisar y ver la vista previa</button>
+    <button class="btn alt" type="button" id="cargarPlantilla">Empezar desde la plantilla</button>
+    <button class="btn alt" type="button" id="cargarEjemplo">Cargar el ejemplo</button>
+  </div>
+  <div id="resultado" aria-live="polite"></div>
+  <div id="previaBox" hidden>
+    <div class="row"><a class="btn alt" href="previa.html" target="_blank" rel="noopener">Abrir la vista previa en otra pestaña ↗</a></div>
+    <iframe id="previa" title="Vista previa de la misión"></iframe>
+  </div>
+</section>
+
+<section class="step" id="t4" role="tabpanel" hidden>
+  <div class="stephead"><span class="stepnum">3</span><h2>Elige los colores</h2></div>
+  <p>Las cinco paletas cumplen el contraste mínimo para lectura (WCAG AA). El modo de baja visión de los estudiantes siempre se impone a la paleta. La paleta vale para todo tu sitio y se guarda en <code>config.js</code>.</p>
+  <div class="paletas" id="paletas" role="radiogroup" aria-label="Paletas de color"></div>
+  <div class="row"><button class="btn teal" type="button" id="copiarPaleta">Copiar la línea para config.js</button></div>
+  <p class="fict">En <code>config.js</code>, reemplaza la línea <code>paleta: '…',</code> por la que copiaste. La vista previa de la pestaña 2 ya usa la paleta que elijas aquí.</p>
+</section>
+
+<section class="step" id="t3" role="tabpanel" hidden>
+  <div class="stephead"><span class="stepnum">4</span><h2>Publica en tu GitHub</h2></div>
+  <p id="pubEstado" class="gate" style="display:block">Primero revisa tu misión en la pestaña 2.</p>
+  <div class="row">
+    <button class="btn teal" type="button" id="bajarJson" disabled>Descargar mision.json</button>
+    <button class="btn alt" type="button" id="copiarIndex">Copiar index.html</button>
+    <button class="btn alt" type="button" id="copiarCatalogo" disabled>Copiar la entrada del catálogo</button>
+  </div>
+  <ol class="pasos-gh">
+    <li>Entra a tu repositorio en github.com y pulsa <b>Add file → Create new file</b>.</li>
+    <li>En el nombre escribe <code id="rutaSug">mi-mision/index.html</code> (la barra crea la carpeta). Pulsa <b>Copiar index.html</b>, pega el contenido y guarda con <b>Commit changes</b>.</li>
+    <li>Entra a la carpeta nueva, pulsa <b>Add file → Upload files</b>, arrastra el <code>mision.json</code> que descargaste y guarda con <b>Commit changes</b>.</li>
+    <li>Abre <code>catalogo.json</code>, pulsa el lápiz, agrega la entrada que copiaste antes del <code>]</code> final, separada de la anterior con una coma, y guarda.</li>
+    <li>En uno o dos minutos la misión aparece en tu portada: <code id="urlSug">https://TU-USUARIO.github.io/TU-REPOSITORIO/mi-mision/</code></li>
+  </ol>
+  <p class="fict">Si la misión lleva video o audio, crea dentro de su carpeta las subcarpetas <code>video/</code> o <code>audio/</code> y sube ahí los archivos con los nombres que indica el mision.json.</p>
+</section>
+</main>
+</div>
+<footer class="wrap"><p class="credito">Motor: Fábrica de misiones · Designed and built by Chipo (Lic. Cristóbal Guerrero Hernández, UPSRJ)</p></footer>
+
+<script src="../config.js"></script>
+<script src="validar.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function copiar(texto, btn) {
+    var t = btn.textContent, ok = function () { btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = t; }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, function () { manual(texto); ok(); }); else { manual(texto); ok(); }
+  }
+  function manual(texto) { var ta = document.createElement('textarea'); ta.value = texto; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+  function bajar(nombre, texto, tipo) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nombre;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function traer(ruta) { return fetch(ruta, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+
+  // accesibilidad
+  var a11y = store('misiones-a11y') || {}, bvb = document.querySelector('[data-a="bv"]');
+  if (a11y.bv) { document.body.classList.add('bv'); bvb.setAttribute('aria-pressed', 'true'); }
+  bvb.addEventListener('click', function () { var on = !document.body.classList.contains('bv'); document.body.classList.toggle('bv', on); bvb.setAttribute('aria-pressed', on); a11y.bv = on; store('misiones-a11y', a11y); });
+
+  // pestañas
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function abrir(id) { tabs.forEach(function (b) { var on = b.dataset.t === id; b.setAttribute('aria-selected', on); $(b.dataset.t).hidden = !on; }); }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.t); }); });
+
+  // 1 · prompt diseñador
+  var PROMPT = '';
+  traer('../ia/PROMPT-DISENADOR.md').then(function (t) { PROMPT = t; $('verPrompt').textContent = t; }).catch(function () { $('verPrompt').textContent = 'No se pudo cargar ia/PROMPT-DISENADOR.md.'; });
+  $('copiarPrompt').addEventListener('click', function () { copiar(PROMPT, this); });
+  $('copiarEjemplo').addEventListener('click', function () { var b = this; traer('../ejemplo-buenas-practicas/mision.json').then(function (t) { copiar('MISIÓN DE EJEMPLO (úsala como modelo de extensión y tono):\n\n' + t, b); }); });
+  var IA = { chatgpt: ['ChatGPT', 'https://chatgpt.com/'], claude: ['Claude', 'https://claude.ai/new'], gemini: ['Gemini', 'https://gemini.google.com/app'], copilot: ['Copilot', 'https://copilot.microsoft.com/'], deepseek: ['DeepSeek', 'https://chat.deepseek.com/'], meta: ['Meta AI', 'https://www.meta.ai/'] };
+  $('abrirIA').innerHTML = ['chatgpt', 'claude', 'gemini', 'copilot'].map(function (k) { return '<a class="btn alt" target="_blank" rel="noopener" href="' + IA[k][1] + '">Abrir ' + IA[k][0] + ' ↗</a>'; }).join('');
+
+  // 2 · revisar y probar
+  var ta = $('json'), ULTIMA = null;
+  ta.value = store('taller-borrador') || '';
+  ta.addEventListener('input', function () { store('taller-borrador', ta.value); });
+  function limpiar(t) { return String(t).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, ''); }
+  $('cargarPlantilla').addEventListener('click', function () { traer('../plantilla/mision.json').then(function (t) { ta.value = t; store('taller-borrador', t); revisar(); }); });
+  $('cargarEjemplo').addEventListener('click', function () { traer('../ejemplo-buenas-practicas/mision.json').then(function (t) { ta.value = t; store('taller-borrador', t); revisar(); }); });
+  $('validar').addEventListener('click', revisar);
+  function lista(cls, titulo, xs) { return '<div class="' + cls + '"><b>' + titulo + '</b><ul class="res-list">' + xs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }
+  function revisar() {
+    var texto = limpiar(ta.value);
+    if (texto !== ta.value) { ta.value = texto; store('taller-borrador', texto); }
+    if (!texto) { $('resultado').innerHTML = '<div class="box-err">Pega primero el contenido de mision.json.</div>'; return; }
+    var r = window.validarMision(texto), html = '';
+    if (r.errores.length) html += lista('box-err', 'Hay que corregir ' + r.errores.length + (r.errores.length === 1 ? ' error' : ' errores') + ' antes de publicar. Puedes pegarle esta lista a tu IA y pedirle que entregue el archivo corregido completo:', r.errores);
+    else html += '<div class="box-ok"><b>✓ La misión funciona.</b> Pruébala abajo como si fueras estudiante.</div>';
+    if (r.avisos.length) html += lista('box-warn', r.avisos.length + (r.avisos.length === 1 ? ' sugerencia' : ' sugerencias') + ' para completar la estructura y la inclusión:', r.avisos);
+    $('resultado').innerHTML = html;
+    if (r.mision && !r.errores.length) {
+      ULTIMA = r.mision;
+      store('taller-mision', r.mision);
+      try { localStorage.removeItem('previa-' + r.mision.id); } catch (e) {}
+      $('previaBox').hidden = false;
+      $('previa').src = 'previa.html?t=' + Date.now();
+      prepararPublicar();
+    } else { $('previaBox').hidden = true; ULTIMA = null; prepararPublicar(); }
+  }
+
+  // 3 · publicar
+  var INDEX = '';
+  traer('../plantilla/index.html').then(function (t) { INDEX = t; });
+  function entrada(m) {
+    return JSON.stringify({ id: m.id, titulo: m.titulo, asignatura: m.asignatura, programa: m.programa || '', grupos: (m.grupos || []).join(', '), caso: String(m.descripcion || '').replace(/<[^>]+>/g, '') || '' }, null, 1);
+  }
+  function prepararPublicar() {
+    var m = ULTIMA;
+    $('bajarJson').disabled = !m; $('copiarCatalogo').disabled = !m;
+    $('pubEstado').style.display = m ? 'none' : 'block';
+    if (m) {
+      $('rutaSug').textContent = m.id + '/index.html';
+      var u = location.href.replace(/taller\/.*$/, '');
+      $('urlSug').textContent = (/github\.io/.test(u) ? u : 'https://TU-USUARIO.github.io/TU-REPOSITORIO/') + m.id + '/';
+    }
+  }
+  $('bajarJson').addEventListener('click', function () { if (ULTIMA) bajar('mision.json', JSON.stringify(ULTIMA, null, 1) + '\n', 'application/json'); });
+  $('copiarIndex').addEventListener('click', function () { copiar(INDEX, this); });
+  $('copiarCatalogo').addEventListener('click', function () { if (ULTIMA) copiar(entrada(ULTIMA), this); });
+
+  // 3 · apariencia
+  var PAL = [
+    ['upsrj', 'UPSRJ', 'Verde, teal y amarillo institucionales', ['#F3F5F1', '#1C2321', '#2D6A8E', '#3F7272', '#FEC700']],
+    ['montana', 'Montaña', 'Pino, olivo y salvia (Sustainability Mission)', ['#E6ECE9', '#2A3A34', '#3A4E46', '#556B58', '#E2B93B']],
+    ['oceano', 'Océano', 'Azul marino, turquesa y coral', ['#EEF3F7', '#10263B', '#0B5A8C', '#0E7C86', '#FF8A5C']],
+    ['terracota', 'Terracota', 'Barro, olivo y ocre', ['#F7F1EA', '#3A2418', '#A0442A', '#63712A', '#E3A33B']],
+    ['ciruela', 'Ciruela', 'Ciruela, frambuesa y oro', ['#F6F2F7', '#2B1D33', '#6A2C70', '#B23A6E', '#E8B04A']]
+  ];
+  var CFGP = (window.MISIONES_CONFIG || {}).paleta || 'upsrj', elegida = store('taller-paleta') || CFGP;
+  function pintarPaletas() {
+    $('paletas').innerHTML = PAL.map(function (p) {
+      var c = p[3];
+      return '<button type="button" class="paleta" role="radio" aria-checked="' + (p[0] === elegida) + '" data-p="' + p[0] + '"><div class="sw">' + c.map(function (x) { return '<span style="background:' + x + '"></span>'; }).join('') + '</div>' +
+        '<b>' + p[1] + (p[0] === CFGP ? ' · actual' : '') + '</b><br><small>' + p[2] + '</small>' +
+        '<div class="muestra" style="background:' + c[0] + ';color:' + c[1] + '"><b style="color:' + c[2] + '">Fase 2</b>Investiguen el problema <i style="background:' + c[3] + '">Enviar</i></div></button>';
+    }).join('');
+    document.documentElement.setAttribute('data-paleta', elegida);
+  }
+  pintarPaletas();
+  $('paletas').addEventListener('click', function (e) {
+    var b = e.target.closest('.paleta'); if (!b) return;
+    elegida = b.dataset.p; store('taller-paleta', elegida); pintarPaletas();
+    if (!$('previaBox').hidden) $('previa').src = 'previa.html?t=' + Date.now();
+  });
+  $('copiarPaleta').addEventListener('click', function () { copiar("  paleta: '" + elegida + "',", this); });
+  if (ta.value.trim()) revisar();
+})();
+</script>
+</body>
+</html>

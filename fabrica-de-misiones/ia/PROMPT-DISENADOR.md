@@ -86,7 +86,7 @@ Los textos admiten HTML sencillo: `<b>`, `<i>`, `<br>`.
 - `recursos` (opcional): `[{ "titulo", "html", "url" }]` con material técnico del docente.
 
 ### `presentacion`
-`consigna`, `consignaSimple` (opcional) y `campos`. Incluye siempre hallazgos (lista), propuesta, conclusiones que respondan las preguntas de la fase 1, reflexión del equipo, enlace al producto (`"pdf": false`) y enlace a video opcional (`"pdf": false`).
+`consigna`, `consignaSimple` (opcional), `productos` y `campos`. `productos` es la lista de productos finales que el equipo puede elegir: `"infografía"`, `"cartel"`, `"presentación"`, `"video"`, `"reporte técnico"`. El motor arma el producto elegido como apéndice del PDF con formato APA (el reporte técnico agrega resumen y palabras clave). Incluye siempre hallazgos (lista), propuesta, conclusiones que respondan las preguntas de la fase 1, reflexión del equipo, enlace al producto (clave `producto`, `"pdf": false`) y enlace a video opcional (`"pdf": false`). En `requeridos` usa `"producto_final"` (producto elegido y, si es video, su enlace).
 
 ### Campos
 
@@ -101,9 +101,9 @@ Cada campo: `tipo`, `k` (clave única: minúsculas, sin acentos, sin espacios), 
 | `palabras` | Texto con mínimo y máximo de palabras | `min`, `max` |
 | `lista` | Lista numerada | `n`, `min`, `item` |
 
-**Claves reservadas** (no las uses en tus campos): las que empiezan con `_`, `art1_…`, `ent_…`, `ia_…` e `intro_texto`.
+**Claves reservadas** (no las uses en tus campos): las que empiezan con `_`, `art1_…`, `ent_…`, `ia_…` e `intro_texto` y `producto_tipo`.
 
-**Requeridos especiales**, además de las claves de tus campos: `"_foto"` (foto y su descripción), `"articulos"` (las fichas completas que pida `min`), `"intro_texto"` (la introducción dentro del rango de palabras), `"entrevista"` (todas las preguntas contestadas). Una lista interna como `["enlace", "texto"]` significa «basta con uno».
+**Requeridos especiales**, además de las claves de tus campos: `"_foto"` (foto y su descripción), `"articulos"` (las fichas completas que pida `min`), `"intro_texto"` (la introducción dentro del rango de palabras), `"entrevista"` (todas las preguntas contestadas), `"producto_final"` (producto elegido y, si es video, su enlace). Una lista interna como `["enlace", "texto"]` significa «basta con uno».
 
 ## Ejemplo de la forma (abreviado)
 
