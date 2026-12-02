@@ -35,6 +35,7 @@ body.bv code{background:#222;color:#fff}
 <body>
 <div class="wrap">
 <header class="top">
+  <div id="logosTop"></div>
   <div class="a11y" role="group" aria-label="Opciones de accesibilidad">
     <button type="button" data-a="bv" aria-pressed="false">Baja visión: letra grande y alto contraste</button>
     <a href="../" style="align-self:center;font-weight:700">← Portada del sitio</a>
@@ -114,9 +115,20 @@ body.bv code{background:#222;color:#fff}
 </section>
 </main>
 </div>
-<footer class="wrap"><p class="credito">Motor: Fábrica de misiones · Designed and built by Chipo (Lic. Cristóbal Guerrero Hernández, UPSRJ)</p></footer>
+<footer class="wrap"><div class="foot" id="logosPie"></div><p class="credito">Motor: Fábrica de misiones · Designed and built by Chipo (Lic. Cristóbal Guerrero Hernández, UPSRJ)</p></footer>
 
 <script src="../config.js"></script>
+<script>
+(function () {
+  var C = window.MISIONES_CONFIG || {}, e = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var ruta = function (p) { return /^(https?:|data:|\/)/.test(p) ? p : '../' + p; };
+  var logos = (C.logos || []).length ? '<div class="logos">' + C.logos.map(function (l) { return '<img src="' + e(ruta(l.src)) + '" alt="' + e(l.alt) + '">'; }).join('') + '</div>' : '';
+  var firma = C.firma ? '<img class="firma" src="' + e(ruta(C.firma.src)) + '" alt="' + e(C.firma.alt) + '">' : '';
+  var a = document.getElementById('logosTop'), b = document.getElementById('logosPie');
+  if (a) a.innerHTML = logos; if (b) b.innerHTML = logos + firma;
+})();
+</script>
+
 <script src="validar.js"></script>
 <script>
 (function () {

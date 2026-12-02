@@ -13,7 +13,10 @@ window.MISIONES_CONFIG = {
   institucion: 'Universidad Freire',
 
   // Logotipos (rutas dentro de la carpeta assets/). Deja [] si no quieres logos.
-  logos: [],
+  logos: [
+    { src: 'assets/logo_upsrj.png', alt: 'Universidad Politécnica de Santa Rosa Jáuregui' },
+    { src: 'assets/logo_iehl.png', alt: 'IEHL · Integral Education for Higher Learning' }
+  ],
   firma: { src: 'assets/firma_designed_by_chipo.png', alt: 'Motor diseñado por Chipo' },
 
   // Paleta de colores: 'upsrj', 'montana', 'oceano', 'terracota' o 'ciruela'.

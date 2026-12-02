@@ -91,9 +91,7 @@
     $('productos').innerHTML = PRODUCTOS.map(function (p) { return '<label><input type="checkbox" data-prod="' + p + '"' + (S.d.productos.indexOf(p) > -1 ? ' checked' : '') + '>' + p.charAt(0).toUpperCase() + p.slice(1) + '</label>'; }).join('');
   }
   pintarProductos();
-  if (S.d.logos == null) S.d.logos = true;
-  $('d-logos').checked = S.d.logos !== false;
-  $('d-logos').addEventListener('change', function () { S.d.logos = this.checked; S.opciones = null; guardar(); });
+  delete S.d.logos;
   $('productos').addEventListener('change', function (e) {
     var p = e.target.dataset.prod; if (!p) return;
     S.d.productos = PRODUCTOS.filter(function (x) { var el = document.querySelector('[data-prod="' + x + '"]'); return el && el.checked; });
@@ -374,7 +372,7 @@
   }
   function prepararPrevia(i) {
     var o = S.opciones[i], v = 'abc'.charAt(i);
-    try { localStorage.setItem('taller-mision-' + v, JSON.stringify(construir(o.enfoque))); localStorage.setItem('taller-paleta-' + v, JSON.stringify(o.paleta)); localStorage.setItem('taller-estilo-' + v, JSON.stringify(o.estilo)); var ov = {}; if (S.d.institucion) ov.institucion = S.d.institucion; if (S.d.docente) ov.docente = S.d.docente; if (S.d.logos === false) ov.logos = []; localStorage.setItem('taller-cfg-' + v, JSON.stringify(ov)); localStorage.removeItem('previa-' + v + '-' + slug(S.d.titulo || S.d.asunto)); } catch (e) {}
+    try { localStorage.setItem('taller-mision-' + v, JSON.stringify(construir(o.enfoque))); localStorage.setItem('taller-paleta-' + v, JSON.stringify(o.paleta)); localStorage.setItem('taller-estilo-' + v, JSON.stringify(o.estilo)); var ov = {}; if (S.d.institucion) ov.institucion = S.d.institucion; if (S.d.docente) ov.docente = S.d.docente; localStorage.setItem('taller-cfg-' + v, JSON.stringify(ov)); localStorage.removeItem('previa-' + v + '-' + slug(S.d.titulo || S.d.asunto)); } catch (e) {}
     var fr = document.querySelector('iframe[data-v="' + v + '"]'); if (fr) fr.src = '../taller/previa.html?v=' + v + '&t=' + Date.now();
   }
   $('opciones').addEventListener('change', function (e) { var s = e.target.closest('[data-cambia]'); if (!s) return; var i = +s.closest('.opcion').dataset.op; S.opciones[i][s.dataset.cambia] = s.value; guardar(); prepararPrevia(i); mostrarFinal(); });
@@ -394,7 +392,6 @@
     if (S.d.docente) rep('docente', S.d.docente);
     if (S.d.institucion) rep('institucion', S.d.institucion);
     rep('paleta', o.paleta); rep('estilo', o.estilo);
-    if (S.d.logos === false) txt = txt.replace(/logos:\s*\[[\s\S]*?\n\s*\],/, 'logos: [],');
     return txt;
   }
   function entrada(m) { return { id: m.id, titulo: m.titulo, asignatura: m.asignatura, programa: m.programa, grupos: (m.grupos || []).join(', '), caso: m.descripcion }; }

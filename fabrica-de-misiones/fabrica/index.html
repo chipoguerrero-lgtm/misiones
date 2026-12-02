@@ -10,6 +10,7 @@
 <body>
 <div class="wrap">
 <header class="top">
+  <div id="logosTop"></div>
   <div class="a11y" role="group" aria-label="Opciones de accesibilidad">
     <button type="button" data-a="bv" aria-pressed="false">Baja visión: letra grande y alto contraste</button>
     <a href="../" style="align-self:center;font-weight:700">← Portada del sitio</a>
@@ -38,7 +39,7 @@
   </div>
   <div class="cols">
     <div><label class="q" for="d-docente">Tu nombre (como aparecerá)</label><input type="text" id="d-docente" data-d="docente"></div>
-    <div><label class="q" for="d-institucion">Institución</label><input type="text" id="d-institucion" data-d="institucion"><label class="check-logos"><input type="checkbox" id="d-logos"> Incluir los logotipos de la UPSRJ e IEHL</label></div>
+    <div><label class="q" for="d-institucion">Institución</label><input type="text" id="d-institucion" data-d="institucion"></div>
   </div>
   <div class="cols">
     <div><label class="q" for="d-grupos">Grupos<span class="hint">Sepáralos con comas.</span></label><input type="text" id="d-grupos" data-d="grupos" placeholder="GRUPO 2, GRUPO 07"></div>
@@ -132,9 +133,20 @@
 </div>
 </main>
 </div>
-<footer class="wrap"><p class="credito">Fábrica de misiones · Designed and built by Chipo (Lic. Cristóbal Guerrero Hernández, UPSRJ)</p></footer>
+<footer class="wrap"><div class="foot" id="logosPie"></div><p class="credito">Fábrica de misiones · Designed and built by Chipo (Lic. Cristóbal Guerrero Hernández, UPSRJ)</p></footer>
 
 <script src="../config.js"></script>
+<script>
+(function () {
+  var C = window.MISIONES_CONFIG || {}, e = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var ruta = function (p) { return /^(https?:|data:|\/)/.test(p) ? p : '../' + p; };
+  var logos = (C.logos || []).length ? '<div class="logos">' + C.logos.map(function (l) { return '<img src="' + e(ruta(l.src)) + '" alt="' + e(l.alt) + '">'; }).join('') + '</div>' : '';
+  var firma = C.firma ? '<img class="firma" src="' + e(ruta(C.firma.src)) + '" alt="' + e(C.firma.alt) + '">' : '';
+  var a = document.getElementById('logosTop'), b = document.getElementById('logosPie');
+  if (a) a.innerHTML = logos; if (b) b.innerHTML = logos + firma;
+})();
+</script>
+
 <script src="banco.js"></script>
 <script src="../taller/validar.js"></script>
 <script src="../motor/vendor/jszip.min.js"></script>

@@ -70,5 +70,3 @@ body.bv .box-err,body.bv .box-warn{color:#000}
 .productos label{display:flex;gap:6px;align-items:center;font-weight:600}
 .productos input{width:20px;height:20px;accent-color:var(--teal)}
 body.bv .archivo{background:#000;color:#fff;border-color:#fff}
-.check-logos{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:8px}
-.check-logos input{width:20px;height:20px;accent-color:var(--teal)}
